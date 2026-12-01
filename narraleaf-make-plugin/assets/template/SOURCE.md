@@ -1,7 +1,7 @@
 # Where this template comes from
 
 A copy of `template/` in [NarraLeaf/Plugins](https://github.com/NarraLeaf/Plugins) at `master`
-commit `1f9e9af` (2026-12-01), without its `yarn.lock` (the scaffold renames the package, so a fresh
+commit `61a6ed8` (2026-12-02), without its `yarn.lock` (the scaffold renames the package, so a fresh
 `yarn install` writes the lockfile; commit it, because the release workflow installs with
 `--immutable`).
 
