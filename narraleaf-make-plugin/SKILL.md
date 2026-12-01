@@ -142,8 +142,8 @@ Hand over to the user (publish.md, "Install it in Studio"): **Launcher → Plugi
 folder → `dist/`**, approve, open a project. Tell them exactly where to look (the rail icon, the
 node's palette category, the story command word) and what should happen.
 
-While iterating, rebuild and reinstall `dist/`; reopen the project window (or bump the patch
-version) so the new code loads. If Studio's MCP tools are connected, verify registration with
+While iterating, rebuild, reinstall `dist/`, and have the user choose **Reload in this workspace**
+in the plugin's row menu (Plugins panel); the rebuilt code runs without a version bump. If Studio's MCP tools are connected, verify registration with
 `blueprint_nodes`, `ui_widgets`, `story_commands`, read errors with `console_read`, and exercise the
 game side with `playtest_start` / `playtest_screenshot`. For panels, ask the user for a look or a
 screenshot, then fix what does not match plugin-ui-design.md.

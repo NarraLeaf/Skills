@@ -3,8 +3,8 @@
 | Symptom | Cause and fix |
 |---|---|
 | Install refused | `manifest.json` invalid: `manifestVersion` not 2, bad `id`/`version`, no `entries`, an entry or the icon missing from the folder, a derived permission kind written in `permissions`, an unknown `contributes` key. Run `check-plugin.mjs`; install `dist/`, not the source folder. |
-| Installed but not loaded | Not enabled, permissions not approved, no `entries.studio`, or a `lastError` (shown in the Plugins panel). Fix, rebuild, reinstall, press **Retry**. |
-| Changes do not show up | Same version: the module is cached for the window's life. Reopen the project window or bump the patch version, rebuild, reinstall. |
+| Installed but not loaded | Not enabled, permissions not approved, no `entries.studio`, or a `lastError` (shown in the Plugins panel). Fix, rebuild, reinstall, press **Retry** in its row menu. |
+| Changes do not show up | Not reloaded yet. Rebuild, reinstall `dist/`, then **Reload in this workspace** from the plugin's row menu in the Plugins panel. Runtime changes need Dev Mode started again. |
 | "type is not declared" / registration throws | The node, widget, effect or test id is missing from `contributes`, or not prefixed with the plugin id. |
 | `Failed to resolve module specifier "narraleaf-studio/plugin"` | The entry was not built as ESM with the host modules external, or it imports another file of the package at runtime. Use the template's `build.mjs`. |
 | Two Reacts / hooks crash ("Invalid hook call") | `react` or `react-dom` got bundled. Keep them in `build.mjs` `EXTERNALS`. |

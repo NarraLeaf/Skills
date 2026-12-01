@@ -29,14 +29,15 @@ never try. Tell the user, in one short block:
 
 - **Reinstall the same folder** after a rebuild. Studio overwrites the installed copy, and keeps the
   author's grant as long as the new manifest asks for no more than before.
-- **Reload the code.** Studio caches a plugin's modules by version for the life of a window, so a
-  rebuilt plugin with the *same* version does not re-run in an open workspace. Either reopen the
-  project window, or bump the patch version (`0.1.0` → `0.1.1` in both `manifest.json` and
-  `package.json`) before rebuilding. Disabling and enabling in the Plugins panel unloads and
-  reloads registrations, but not a cached module.
+- **Reload the code.** In the workspace's Plugins panel, open the plugin row's menu and choose
+  **Reload in this workspace**. Every load imports the entry afresh, so the rebuilt code runs even
+  with the same version number; there is no need to bump the version or reopen the project.
+- **Leftovers:** listeners the plugin attached to `window` itself, or global patches, are not
+  reclaimed by a reload. If behaviour from an old build lingers, use **Restart** on the banner the
+  Plugins panel shows after a plugin change.
 - **Runtime side:** start Dev Mode again after reinstalling.
 - **Errors:** a plugin that fails to load shows its error in the Plugins panel (fix, rebuild,
-  reinstall, then **Retry** there). Runtime errors and `app.game.log` lines are in the Dev Mode
+  reinstall, then **Retry** in its row menu). Runtime errors and `app.game.log` lines are in the Dev Mode
   console. The workspace window's DevTools console shows studio-entry errors.
 
 ### Verifying through MCP, when the NarraLeaf tools are connected
