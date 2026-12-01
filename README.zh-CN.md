@@ -24,6 +24,7 @@ NarraLeaf Skills 让 AI Agent 在 [NarraLeaf Studio](https://github.com/NarraLea
 - **全程可见**：每一次编辑都实时出现在打开的 Studio 中，大多数编辑可以一步撤销。少数不能撤销的操作（项目设置、配色、重命名场景、选择入口场景、导入或生成资产）在 Studio 自身的编辑器中同样无法撤销（团队项目中只有项目设置无法撤销）；`narraleaf-make-game/SKILL.md` 按工具列出了这些操作。状态栏显示 Agent 正在编辑的内容，可以随时暂停
 - **适用于任何 Agent**：指南是采用开放 `SKILL.md` 格式的纯 Markdown，Studio 的服务器也会将它提供给完全不支持 Skill 的 Agent
 - **现成的连接配置**：[`mcp-configs/`](mcp-configs/) 中包含 Claude Code、Claude Desktop、opencode、Codex、Cursor 与 Gemini CLI 的配置
+- **也能制作插件**：另一个 Skill `narraleaf-make-plugin` 可以把一句话的需求做成可构建、可安装、可上架插件商店的 Studio 插件，插件界面按 Studio 自身的设计规范制作。该 Skill 不需要 MCP 连接
 
 > **Ren'Py 游戏移植已迁出**：`narraleaf-port-renpy` 这一 Skill 已不在本仓库中，现位于 [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf)，与 Ren2Leaf 向导放在一起。该向导是一个本地工具，用于扫描 Ren'Py 游戏、截取其界面，并写出 Agent 与 Skill 一同读取的交接包。请从该仓库安装；它仍需要本仓库中的 `narraleaf-make-game`，其自身的注意事项（移植功能仍处于实验阶段，运行 Ren'Py 游戏即在本机运行一个程序）见该仓库的 README
 
@@ -36,6 +37,10 @@ NarraLeaf-Skills/
     references/catalog/      全部蓝图节点、控件属性、故事命令、快捷键与帮助主题，
                              名称与 Studio 界面一致（中英双语）；
                              由 Studio 源码生成，请勿手动编辑
+  narraleaf-make-plugin/     插件 Skill（SKILL.md + references/ + scripts/ + assets/）
+    references/plugin-ui-design.md   插件界面须遵循的 Studio 设计规范
+    assets/template/         插件注册表模板仓库的副本
+    assets/studio-classes/   插件可用的 Tailwind 类，取自正式发布的 Studio
 ```
 
 ## 快速开始
@@ -166,6 +171,14 @@ Agent 会检查连接，与用户确认一份简短的需求，基于骨架模�
 Agent 也可以将完成的游戏逐个场景翻译为其他语言，并将一个文件夹中的配音录音关联到对应的台词：
 
 > 将游戏翻译为英文。然后关联 `~/Documents/my-novel/voice-ja` 中的日语配音，并列出仍然没有配音的台词
+
+### 5. 制作插件
+
+`narraleaf-make-plugin` 是用于编写 Studio 插件的独立 Skill，可制作新的面板与编辑器标签页、蓝图节点、界面控件、故事命令、对白文本效果、游戏内行为以及供 Agent 使用的工具。安装方式与游戏 Skill 相同（`npx skills add NarraLeaf/Skills -g --skill narraleaf-make-plugin`，或手动复制文件夹；Studio 的 *安装 Agent Skill* 只安装 `narraleaf-make-game`）。任何能在文件夹中运行命令的 Agent 均可使用，不需要 MCP 连接；连接存在时，Agent 会借助它检查已安装的插件
+
+> 制作一个 NarraLeaf Studio 插件，添加掷骰子的故事命令，并把结果写入变量
+
+Agent 会把需求对应到插件接口，写出简短的方案，用注册表模板创建仓库，编写插件，完成类型检查、构建与检查，然后说明安装方法（**启动器 ▸ 插件 ▸ 从文件夹安装**，再批准其权限）。它制作的面板与对话框遵循 Skill 附带的 Studio 设计规范（`references/plugin-ui-design.md`），`scripts/check-plugin.mjs` 会检查所用的每个类是否存在于 Studio 的样式表中。在你要求时，它会从插件自己的仓库发布，并向[插件商店](https://github.com/NarraLeaf/Plugins)提交注册 PR
 
 ## 连接故障排查
 

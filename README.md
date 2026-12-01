@@ -39,6 +39,9 @@ writes, the interface conventions it keeps and the traps to avoid.
   serves it to agents that have no skill support at all.
 - **Ready-made connections.** Settings for Claude Code, Claude Desktop, opencode, Codex, Cursor and
   Gemini CLI in [`mcp-configs/`](mcp-configs/).
+- **Plugins too.** A second skill, `narraleaf-make-plugin`, takes a one-sentence request to a Studio
+  plugin that builds, installs and can be listed in the plugin store, with its interface built to
+  Studio's own design system. It needs no MCP connection.
 
 > **Porting a Ren'Py game has moved.** The `narraleaf-port-renpy` skill is no longer in this
 > repository. It now lives in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf), together with the
@@ -56,6 +59,10 @@ NarraLeaf-Skills/
     references/catalog/      every blueprint node, widget property, story command, shortcut and
                              help topic, named as Studio's interface names them (Chinese and English);
                              generated from the Studio source, so never edit it by hand
+  narraleaf-make-plugin/     the plugin skill (SKILL.md + references/ + scripts/ + assets/)
+    references/plugin-ui-design.md   Studio's design rules for plugin interfaces
+    assets/template/         copy of the plugin registry's template repository
+    assets/studio-classes/   the Tailwind classes a plugin may use, read out of a released Studio
 ```
 
 ## Getting started
@@ -262,6 +269,26 @@ voice recordings to the lines they belong to:
 
 > Translate the game into English. Then link the Japanese voice recordings in
 > `~/Documents/my-novel/voice-ja` and tell me which lines still have no recording.
+
+### 5. Make a plugin
+
+`narraleaf-make-plugin` is a separate skill for writing Studio plugins: new panels and editor tabs,
+blueprint nodes, interface widgets, story commands, dialogue text effects, game-side behaviour and
+tools for agents. Install it like the game skill (`npx skills add NarraLeaf/Skills -g --skill
+narraleaf-make-plugin`, or copy the folder by hand; Studio's *Install Agent Skill* installs only
+`narraleaf-make-game`). It works in any agent that can run commands in a folder, and does not need
+the MCP connection, though the agent uses it to check an installed plugin when it is there.
+
+> Make a NarraLeaf Studio plugin that adds a dice-roll story command and writes the result into a
+> variable.
+
+The agent maps the request onto the plugin API, writes a short plan, scaffolds a repository from the
+registry's template, writes the plugin, type-checks, builds and checks it, and tells you how to
+install it (**Launcher -> Plugins -> Install from folder**, then approve its permissions). Any panel
+or dialog it builds follows Studio's design rules, which the skill carries in
+`references/plugin-ui-design.md`, and `scripts/check-plugin.mjs` checks that every class it uses
+exists in Studio's stylesheet. When you ask, it publishes the plugin from its own repository and
+opens the registration pull request for the [plugin store](https://github.com/NarraLeaf/Plugins).
 
 ## Troubleshooting the connection
 

@@ -1,6 +1,6 @@
 # Agent instructions
 
-This folder holds the NarraLeaf game-making skill.
+This folder holds the NarraLeaf game-making skill and the plugin-making skill.
 
 When the user wants to make, adapt, port or finish a visual novel in NarraLeaf Studio - or when the
 NarraLeaf Studio MCP tools are available (`agent_status`, `story_apply`, `ui_patch` …):
@@ -17,6 +17,12 @@ When the user wants to bring an existing Ren'Py game (a `game/` folder with `.rp
 NarraLeaf Studio, the porting skill `narraleaf-port-renpy` is not in this folder any more: it lives
 in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf), with the wizard that prepares the hand-over
 pack. Tell the user where to get it; it builds on the steps of `narraleaf-make-game`.
+
+When the user wants to make, change, package or publish a NarraLeaf Studio **plugin** (a panel, a
+blueprint node, an interface widget, a story command, a text effect, game-side behaviour or agent
+tools), read `narraleaf-make-plugin/SKILL.md` and follow its steps. Before writing any plugin
+interface, read `narraleaf-make-plugin/references/plugin-ui-design.md` in full: plugin UI follows
+Studio's own design system.
 
 The user watches every edit live in Studio. Write one scene or one page pass per call, announce big
 steps first, and never overwrite after a `stale_revision` refusal without reading again.
