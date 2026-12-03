@@ -1,0 +1,44 @@
+name: 💡 Feature Request
+description: Suggest something the skills should teach agents, or a new skill
+title: "[Feature] "
+labels: ["enhancement"]
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the [existing issues](https://github.com/NarraLeaf/Skills/issues) first. A new Studio tool or editor feature belongs in [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What an agent cannot do well today
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Skill
+      options:
+        - narraleaf-make-game
+        - narraleaf-make-plugin
+        - MCP connection settings (mcp-configs)
+        - A new skill
+        - Other
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched the existing issues
+          required: true

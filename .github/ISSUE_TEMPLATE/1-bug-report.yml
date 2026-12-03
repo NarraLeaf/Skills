@@ -1,0 +1,87 @@
+name: 🐛 Bug Report
+description: Report a skill that leads an agent wrong in NarraLeaf Studio
+title: "[Bug] "
+labels: ["bug"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. Please search the [existing issues](https://github.com/NarraLeaf/Skills/issues) first.
+
+        This repository holds the guides an agent follows. A Studio tool that errors, a crash or a wrong result from Studio itself belongs in [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose). Porting a Ren'Py game is handled in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Skill
+      options:
+        - narraleaf-make-game
+        - narraleaf-make-plugin
+        - MCP connection settings (mcp-configs)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: studio-version
+    attributes:
+      label: Studio version
+      description: Shown in the About window
+      placeholder: "1.9.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - Claude Code
+        - Claude Desktop
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - opencode
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The model the agent ran on, if you know it
+  - type: textarea
+    id: request
+    attributes:
+      label: What you asked the agent
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong
+      description: What the agent did, and where it left the skill's instructions
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: transcript
+    attributes:
+      label: Agent transcript or logs
+      description: Remove personal information and unreleased work before pasting.
+      render: text
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots, recordings or a sample project
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched the existing issues
+          required: true
+        - label: I am using the latest version of the skill

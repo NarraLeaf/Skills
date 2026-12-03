@@ -1,0 +1,44 @@
+name: 💡 功能建议
+description: 建议 Skill 应该教会 Agent 的内容，或提议新的 Skill
+title: "[Feature] "
+labels: ["enhancement"]
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索[已有的 Issue](https://github.com/NarraLeaf/Skills/issues)。新的 Studio 工具或编辑器功能，请到 [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose) 提交
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解决的问题
+      description: Agent 目前做不好的事情
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 建议的方案
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及的 Skill
+      options:
+        - narraleaf-make-game
+        - narraleaf-make-plugin
+        - MCP 连接配置（mcp-configs）
+        - 新的 Skill
+        - 其他
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 目前的替代做法
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认事项
+      options:
+        - label: 我已搜索过已有的 Issue
+          required: true
