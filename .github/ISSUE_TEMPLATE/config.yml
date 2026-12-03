@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://www.narraleaf.com/docs/studio/agent
+    about: Connecting an agent to Studio and using the skills
+  - name: 使用文档
+    url: https://www.narraleaf.com/zh/docs/studio/agent
+    about: 将 Agent 连接到 Studio 并使用这些 Skill
+  - name: Report a problem in NarraLeaf Studio
+    url: https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose
+    about: A Studio tool that errors, a crash, or a wrong result from Studio itself
+  - name: 报告 NarraLeaf Studio 的问题
+    url: https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose
+    about: Studio 的工具报错、崩溃，或 Studio 本身的结果不对

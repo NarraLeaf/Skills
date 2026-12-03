@@ -1,0 +1,87 @@
+name: 🐛 报告 Bug
+description: 报告某个 Skill 让 Agent 在 NarraLeaf Studio 中做错的问题
+title: "[Bug] "
+labels: ["bug"]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你花时间报告问题。提交前请先搜索[已有的 Issue](https://github.com/NarraLeaf/Skills/issues)
+
+        这个仓库存放的是 Agent 遵循的指南。Studio 的工具报错、崩溃或 Studio 本身的结果不对，请到 [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose) 提交。移植 Ren'Py 游戏的问题请到 [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf) 提交
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及的 Skill
+      options:
+        - narraleaf-make-game
+        - narraleaf-make-plugin
+        - MCP 连接配置（mcp-configs）
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: studio-version
+    attributes:
+      label: Studio 版本
+      description: 在「关于」窗口中查看
+      placeholder: "1.9.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options:
+        - Claude Code
+        - Claude Desktop
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - opencode
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: 模型
+      description: Agent 使用的模型，知道的话请填写
+  - type: textarea
+    id: request
+    attributes:
+      label: 你对 Agent 提出的要求
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: Agent 做了什么，在哪一步偏离了 Skill 的指引
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: transcript
+    attributes:
+      label: Agent 对话记录或日志
+      description: 粘贴前请删除个人信息和未公开的内容
+      render: text
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 截图、录屏或示例项目
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认事项
+      options:
+        - label: 我已搜索过已有的 Issue
+          required: true
+        - label: 我使用的是最新版本的 Skill
