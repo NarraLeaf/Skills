@@ -256,3 +256,20 @@ Members: `stat`, `list`, `details`, `requestRead`, `requestReadRaw`, `requestWri
 `rename`, `copyFile`, `copyDir`, `moveFile`, `moveDir`, `isFileExists`, `isDirExists`, `isFile`,
 `isDir`, `hash`. Ask at runtime with `app.privileged.permissions.request(request)` when the folder
 is the author's choice; declare `permissions[]` only for a fixed path.
+
+## Machine-local storage
+
+`app.privileged.storage` keeps the plugin's own JSON documents on this machine, outside the
+project and outside version control, keyed to the project the window has open. Declare
+`permissions: [{ kind: "api", capability: "storage.use" }]`.
+
+```ts
+const ref = { namespace: "conversation", key: "current" };
+await app.privileged.storage.write(ref, { version: 1 });  // any JSON value, at most 4 MB
+const answered = await app.privileged.storage.read(ref);   // { found: false } | { found: true, value }
+await app.privileged.storage.list("conversation");         // { keys: string[] }
+await app.privileged.storage.remove(ref);                  // { removed: boolean }
+```
+
+A store belongs to one plugin and one project; a namespace holds at most 64 keys; namespace names
+are at most 64 and keys at most 128 characters of `[A-Za-z0-9._-]`.

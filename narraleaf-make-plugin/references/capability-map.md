@@ -50,6 +50,7 @@ anything only the author touches needs only the studio entry.
 | Words the plugin's editor collects that a player reads, in the translation table | studio | `app.services.localization.registerWords({ list, subscribe })` | - | studio-api.md |
 | A Studio interface language (language pack) | none needed for code | - | `locales: [...]` | manifest.md |
 | Read or write files outside the project | studio | `app.privileged.fs.*` | `permissions: [{ kind: "filesystem", path, mode, recursive }]` | studio-api.md |
+| Keep JSON data on this machine, outside the project | studio | `app.privileged.storage.read/write/remove/list` | `permissions: [{ kind: "api", capability: "storage.use" }]` | studio-api.md |
 | Pick an asset from the project in a panel | studio | `ui.AssetSelector` | - | plugin-ui-design.md |
 
 ## What a plugin cannot do
