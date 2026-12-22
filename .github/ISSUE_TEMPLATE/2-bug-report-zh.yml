@@ -1,5 +1,5 @@
 name: 🐛 报告 Bug
-description: 报告某个 Skill 让 Agent 在 NarraLeaf Studio 中做错的问题
+description: 报告某个 Skill 让 Agent 在 NarraLeaf Studio 或 NarraLeaf React 应用中做错的问题
 title: "[Bug] "
 labels: ["bug"]
 type: Bug
@@ -9,7 +9,7 @@ body:
       value: |
         感谢你花时间报告问题。提交前请先搜索[已有的 Issue](https://github.com/NarraLeaf/Skills/issues)
 
-        这个仓库存放的是 Agent 遵循的指南。Studio 的工具报错、崩溃或 Studio 本身的结果不对，请到 [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose) 提交。移植 Ren'Py 游戏的问题请到 [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf) 提交
+        这个仓库存放的是 Agent 遵循的指南。Studio 的工具报错、崩溃或 Studio 本身的结果不对，请到 [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose) 提交。`narraleaf-react` 库本身的问题请到 [NarraLeaf/narraleaf-react](https://github.com/NarraLeaf/narraleaf-react/issues/new/choose) 提交。移植 Ren'Py 游戏的问题请到 [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf) 提交
   - type: dropdown
     id: area
     attributes:
@@ -17,6 +17,7 @@ body:
       options:
         - narraleaf-make-game
         - narraleaf-make-plugin
+        - narraleaf-react
         - MCP 连接配置（mcp-configs）
         - 其他
     validations:
@@ -24,9 +25,9 @@ body:
   - type: input
     id: studio-version
     attributes:
-      label: Studio 版本
-      description: 在「关于」窗口中查看
-      placeholder: "1.9.0"
+      label: NarraLeaf 版本
+      description: Studio 版本可在「关于」窗口中查看；narraleaf-react 版本见 package.json
+      placeholder: "1.9.0 / 1.5.1"
     validations:
       required: true
   - type: dropdown

@@ -25,6 +25,7 @@ NarraLeaf Skills 让 AI Agent 在 [NarraLeaf Studio](https://github.com/NarraLea
 - **适用于任何 Agent**：指南是采用开放 `SKILL.md` 格式的纯 Markdown，Studio 的服务器也会将它提供给完全不支持 Skill 的 Agent
 - **现成的连接配置**：[`mcp-configs/`](mcp-configs/) 中包含 Claude Code、Claude Desktop、opencode、Codex、Cursor 与 Gemini CLI 的配置
 - **也能制作插件**：另一个 Skill `narraleaf-make-plugin` 可以把一句话的需求做成可构建、可安装、可上架插件商店的 Studio 插件，插件界面按 Studio 自身的设计规范制作。该 Skill 不需要 MCP 连接
+- **也能用 React**：`narraleaf-react` Skill 指导 Agent 在现有 React 或 Next.js 应用中构建交互叙事：当前依赖版本、客户端边界、场景与分支、自定义对话框/选项界面、存档、偏好设置与浏览器验证。它附带一个 Vite + React 19 起步模板，也不需要 MCP 连接
 
 > **Ren'Py 游戏移植已迁出**：`narraleaf-port-renpy` 这一 Skill 已不在本仓库中，现位于 [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf)，与 Ren2Leaf 向导放在一起。该向导是一个本地工具，用于扫描 Ren'Py 游戏、截取其界面，并写出 Agent 与 Skill 一同读取的交接包。请从该仓库安装；它仍需要本仓库中的 `narraleaf-make-game`，其自身的注意事项（移植功能仍处于实验阶段，运行 Ren'Py 游戏即在本机运行一个程序）见该仓库的 README
 
@@ -41,6 +42,8 @@ NarraLeaf-Skills/
     references/plugin-ui-design.md   插件界面须遵循的 Studio 设计规范
     assets/template/         插件注册表模板仓库的副本
     assets/studio-classes/   插件可用的 Tailwind 类，取自正式发布的 Studio
+  narraleaf-react/           NarraLeaf React Skill（SKILL.md + references/ + scripts/ + assets/）
+    assets/template/         Vite + React 19 + TypeScript 起步模板
 ```
 
 ## 快速开始
@@ -179,6 +182,14 @@ Agent 也可以将完成的游戏逐个场景翻译为其他语言，并将一�
 > 制作一个 NarraLeaf Studio 插件，添加掷骰子的故事命令，并把结果写入变量
 
 Agent 会把需求对应到插件接口，写出简短的方案，用注册表模板创建仓库，编写插件，完成类型检查、构建与检查，然后说明安装方法（**启动器 ▸ 插件 ▸ 从文件夹安装**，再批准其权限）。它制作的面板与对话框遵循 Skill 附带的 Studio 设计规范（`references/plugin-ui-design.md`），`scripts/check-plugin.mjs` 会检查所用的每个类是否存在于 Studio 的样式表中。在你要求时，它会从插件自己的仓库发布，并向[插件商店](https://github.com/NarraLeaf/Plugins)提交注册 PR
+
+### 6. 用 NarraLeaf React 制作
+
+`narraleaf-react` 是一个独立的 Skill，用于在现有 React 或 Next.js 应用中用 `narraleaf-react` 播放器框架嵌入或制作视觉小说。安装方式为 `npx skills add NarraLeaf/Skills -g --skill narraleaf-react`，也可以手动复制文件夹。它不需要 Studio MCP 连接，Studio 的 *安装 Agent Skill* 也只安装 `narraleaf-make-game`
+
+> 用 NarraLeaf React 在我的 React 应用里做一个简短的悬疑故事，带自定义对话框、两个选项和 localStorage 存档
+
+Agent 会检查已安装的 React、React DOM、Motion 与 `narraleaf-react` 版本，确定客户端边界，创建或接入播放器，编写故事与界面，然后运行类型检查、生产构建、`scripts/check-project.mjs` 和浏览器冒烟测试。附带的 `assets/template/` 是当前可用的 Vite + React 19 + TypeScript 起步模板；Skill 也说明如何把 `narraleaf-react` 接入现有应用，以及它的能力边界（不包含可视化编辑器、桌面打包、账号系统或云同步）
 
 ## 连接故障排查
 

@@ -1,5 +1,5 @@
 name: 🐛 Bug Report
-description: Report a skill that leads an agent wrong in NarraLeaf Studio
+description: Report a skill that leads an agent wrong in NarraLeaf Studio or a NarraLeaf React app
 title: "[Bug] "
 labels: ["bug"]
 type: Bug
@@ -9,7 +9,7 @@ body:
       value: |
         Thanks for taking the time to report a problem. Please search the [existing issues](https://github.com/NarraLeaf/Skills/issues) first.
 
-        This repository holds the guides an agent follows. A Studio tool that errors, a crash or a wrong result from Studio itself belongs in [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose). Porting a Ren'Py game is handled in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf).
+        This repository holds the guides an agent follows. A Studio tool that errors, a crash or a wrong result from Studio itself belongs in [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio/issues/new/choose). A bug in the `narraleaf-react` library belongs in [NarraLeaf/narraleaf-react](https://github.com/NarraLeaf/narraleaf-react/issues/new/choose). Porting a Ren'Py game is handled in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf).
   - type: dropdown
     id: area
     attributes:
@@ -17,6 +17,7 @@ body:
       options:
         - narraleaf-make-game
         - narraleaf-make-plugin
+        - narraleaf-react
         - MCP connection settings (mcp-configs)
         - Other
     validations:
@@ -24,9 +25,9 @@ body:
   - type: input
     id: studio-version
     attributes:
-      label: Studio version
-      description: Shown in the About window
-      placeholder: "1.9.0"
+      label: NarraLeaf version
+      description: Studio version from the About window, or the narraleaf-react version in package.json
+      placeholder: "1.9.0 / 1.5.1"
     validations:
       required: true
   - type: dropdown

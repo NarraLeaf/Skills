@@ -28,6 +28,7 @@ body:
       options:
         - narraleaf-make-game
         - narraleaf-make-plugin
+        - narraleaf-react
         - MCP 连接配置（mcp-configs）
         - 新的 Skill
         - 其他

@@ -1,6 +1,6 @@
 # Agent instructions
 
-This folder holds the NarraLeaf game-making skill and the plugin-making skill.
+This folder holds the NarraLeaf game-making skill, the plugin-making skill and the NarraLeaf React skill.
 
 When the user wants to make, adapt, port or finish a visual novel in NarraLeaf Studio - or when the
 NarraLeaf Studio MCP tools are available (`agent_status`, `story_apply`, `ui_patch` …):
@@ -23,6 +23,12 @@ blueprint node, an interface widget, a story command, a text effect, game-side b
 tools), read `narraleaf-make-plugin/SKILL.md` and follow its steps. Before writing any plugin
 interface, read `narraleaf-make-plugin/references/plugin-ui-design.md` in full: plugin UI follows
 Studio's own design system.
+
+When the user wants to build, embed, change, debug or verify an interactive story or visual novel
+in a React or Next.js application with the `narraleaf-react` npm package, read
+`narraleaf-react/SKILL.md` and follow its steps. Read each reference chapter before the step that
+needs it. This is separate from Studio project work (`narraleaf-make-game`) and Studio plugin work
+(`narraleaf-make-plugin`).
 
 The user watches every edit live in Studio. Write one scene or one page pass per call, announce big
 steps first, and never overwrite after a `stale_revision` refusal without reading again.

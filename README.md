@@ -42,6 +42,10 @@ writes, the interface conventions it keeps and the traps to avoid.
 - **Plugins too.** A second skill, `narraleaf-make-plugin`, takes a one-sentence request to a Studio
   plugin that builds, installs and can be listed in the plugin store, with its interface built to
   Studio's own design system. It needs no MCP connection.
+- **React too.** `narraleaf-react` guides an agent through building an interactive story in an
+  existing React or Next.js app: current dependencies, the client boundary, scenes and branching,
+  custom dialog/menu UI, saves, preferences and browser verification. It includes a Vite + React 19
+  starter and needs no MCP connection.
 
 > **Porting a Ren'Py game has moved.** The `narraleaf-port-renpy` skill is no longer in this
 > repository. It now lives in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf), together with the
@@ -63,6 +67,8 @@ NarraLeaf-Skills/
     references/plugin-ui-design.md   Studio's design rules for plugin interfaces
     assets/template/         copy of the plugin registry's template repository
     assets/studio-classes/   the Tailwind classes a plugin may use, read out of a released Studio
+  narraleaf-react/           the NarraLeaf React skill (SKILL.md + references/ + scripts/ + assets/)
+    assets/template/         Vite + React 19 + TypeScript starter
 ```
 
 ## Getting started
@@ -289,6 +295,24 @@ or dialog it builds follows Studio's design rules, which the skill carries in
 `references/plugin-ui-design.md`, and `scripts/check-plugin.mjs` checks that every class it uses
 exists in Studio's stylesheet. When you ask, it publishes the plugin from its own repository and
 opens the registration pull request for the [plugin store](https://github.com/NarraLeaf/Plugins).
+
+### 6. Make a NarraLeaf React app
+
+`narraleaf-react` is a separate skill for embedding or building a visual novel inside a React or
+Next.js application with the `narraleaf-react` player framework. Install it with
+`npx skills add NarraLeaf/Skills -g --skill narraleaf-react`, or copy the folder by hand. It does
+not need the Studio MCP connection, and Studio's *Install Agent Skill* installs only
+`narraleaf-make-game`.
+
+> Build a small mystery story in my React app with NarraLeaf React, with a custom dialog, two
+> choices and localStorage saves.
+
+The agent checks the installed React, React DOM, Motion and `narraleaf-react` versions, establishes
+the client boundary, scaffolds or integrates the player, writes the story and UI, then runs the
+type-check, production build, `scripts/check-project.mjs` and a browser smoke test. The bundled
+`assets/template/` is a current Vite + React 19 + TypeScript starter; the skill also explains how to
+add `narraleaf-react` to an existing app and where its scope ends (no visual editor, desktop
+packager, account system or cloud sync).
 
 ## Troubleshooting the connection
 
