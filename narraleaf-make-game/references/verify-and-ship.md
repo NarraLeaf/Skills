@@ -224,18 +224,20 @@ Read it after each playtest and after the build.
 When lint has no errors, both tests pass, every route was played to its ending and the console is
 clean:
 
-`build {target:"current"}` builds for the platform Studio runs on (`windows`, `macos`, `linux`,
-`web` for the others; `output` to choose the directory). It runs the same pipeline as Studio's Build
-menu and returns the output directory. A NarraLeaf Player package (`.nlgame`) is built from Studio's
-Build menu with the Player target; it is the same compiled site as the web export, wrapped for the
-launcher. Its publisher ID, quick start choice and wide or large tile images come from
-Project ▸ Settings ▸ NarraLeaf Player. It is refused when:
+`build {target:"current"}` builds for the platform Studio runs on. The explicit targets are
+`windows`, `macos`, `linux`, `web` and `player`; `output` chooses the directory. The call runs the
+same pipeline as Studio's Build menu and returns the output directory.
+
+`build {target:"player"}` builds a NarraLeaf Player package (`.nlgame`). It uses the same compiled
+site as the web export, wrapped for the launcher. Its publisher ID, quick start choice and wide or
+large tile images come from Project ▸ Settings ▸ NarraLeaf Player. A build is refused when:
 
 - the project is not trusted (`untrusted`) - the author must trust it in Studio;
 - lint has errors - fix them;
 - writes are off (`writes_disabled`) - building counts as a write.
 
-A build can take minutes. Then `console_read {channel:"build"}` for warnings.
+A build can take minutes. After it finishes, call `console_read {channel:"build"}` and read the
+warnings.
 
 ## 6. Hand-over report
 

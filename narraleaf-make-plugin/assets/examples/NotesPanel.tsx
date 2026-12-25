@@ -12,7 +12,7 @@
  *  - en / zh / ja messages, zh without sentence-final 。
  *  - storage with a version field and a reloader (see main.tsx at the bottom of this file)
  *
- * Every class used here exists in Studio 1.9's workspace stylesheet.
+ * Every class used here exists in Studio 2.0.0's workspace stylesheet.
  */
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";

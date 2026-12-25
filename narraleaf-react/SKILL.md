@@ -1,6 +1,6 @@
 ---
 name: narraleaf-react
-description: Build, integrate, customize, save and verify interactive stories and visual novels in React with narraleaf-react - React 19 and Motion 11 setup, GameProviders, Player lifecycle, Story/Scene/Character/Image/Menu/Sound APIs, custom dialogs and menus, persistent data, serialize/deserialize saves, preload and browser verification. Use when working in a React or Next.js app that imports narraleaf-react, mentions GameProviders, Player, Story, Scene, Dialog, GameMenu or SavedGame, or when the user asks to embed or build a web visual novel in React instead of NarraLeaf Studio.
+description: Build, integrate, customize, save and verify interactive stories and visual novels in React with narraleaf-react 1.5.1 - React 19 and Motion 11 setup, GameProviders, Player lifecycle, Story/Scene/Character/Image/Menu/Sound APIs, custom dialogs and menus, persistent data, serialize/deserialize saves, custom preload strategies, parallax layers, word renderers, captureImage, cache statistics and browser verification. Use when working in a React or Next.js app that imports narraleaf-react, mentions GameProviders, Player, Story, Scene, Dialog, GameMenu or SavedGame, or when the user asks to embed or build a web visual novel in React instead of NarraLeaf Studio.
 ---
 
 # Build with NarraLeaf React
@@ -34,17 +34,18 @@ Scripts (Node.js 18+, run them with the path to this skill folder):
 | `scripts/scaffold.mjs` | Copies the bundled Vite + React 19 + TypeScript starter to a new folder |
 | `scripts/check-project.mjs` | Checks package versions, client boundaries, removed APIs and required wiring |
 
-Template: `assets/template/` is a current `narraleaf-react` 1.5.x Vite starter. It is deliberately
+Template: `assets/template/` is the `narraleaf-react` 1.5.1 Vite starter. It is deliberately
 smaller and newer than `nlr-skeleton@0.0.7`, which still pins `narraleaf-react@0.9` and uses removed
-`GameConfig` fields.
+`GameConfig` fields. Do not use `nlr-skeleton` for a new project; scaffold from this template or
+integrate `narraleaf-react` 1.5.1 into the existing application.
 
 ## Ground rules
 
 1. **Never guess an API.** Use what the installed `narraleaf-react` types export, the reference
    chapters here, and the current documentation at
    <https://www.narraleaf.com/docs/narraleaf-react>. The old `react.narraleaf.com` site is
-   deprecated. Do not copy old tutorials without checking the 1.5 types.
-2. **Match the runtime.** `narraleaf-react` 1.5.x requires React 19+, React DOM 19+, and Motion
+   deprecated. Do not copy old tutorials without checking the 1.5.1 types.
+2. **Match the runtime.** `narraleaf-react` 1.5.1 requires React 19+, React DOM 19+, and Motion
    11.x (`motion@11`). It is browser-only; in Next.js App Router, every component that renders
    `GameProviders`, `Player` or a player hook needs a `"use client"` boundary. Do not create a
    second React root for the player.
@@ -102,10 +103,9 @@ npm install
 ```
 
 or copy `assets/template/` by hand. The template includes a working story, custom dialog, custom
-menu, save/load controls and a loading/error shell. Do not use `nlr-skeleton`'s old versions
-blindly; if you use `npx nlr-skeleton@latest`, follow it with
-`npm install narraleaf-react@latest` and migrate the removed config fields described in
-`references/troubleshooting.md`.
+menu, save/load controls and a loading/error shell. New projects must not use `nlr-skeleton@0.0.7`:
+it pins `narraleaf-react@0.9` and removed configuration fields. Existing skeleton projects should
+migrate to `narraleaf-react` 1.5.1 as described in `references/troubleshooting.md`.
 
 ## Step 2 - Plan the story and UI before editing
 
@@ -137,12 +137,15 @@ this order:
 5. Use `Menu.prompt(...).choose(...)`, `Condition.If(...).ElseIf(...).Else(...)`, and
    `scene.jumpTo(...)` for branches.
 6. Export `story` and attach the entry scene with `story.entry(firstScene)`.
+7. Register custom `Word` renderers before their first line plays, and use `Layer` or
+   `Scene.backgroundLayerParallax` for parallax.
 
 Use imported asset URLs (`import bg from "./bg.webp"`) or public `/assets/...` URLs consistently
 with the bundler. Keep scene names unique and stable: saves use the story hash and scene identity.
 
-Read `references/media-and-preload.md` when adding images, BGM, sound effects, voice maps or
-videos. Do not mix static `src` and tag/layer definitions on the same `Image`.
+Read `references/media-and-preload.md` when adding images, BGM, sound effects, voice maps,
+videos, parallax layers or a custom preload strategy. Do not mix static `src` and tag/layer
+definitions on the same `Image`.
 
 ## Step 4 - Wire the player and UI
 
@@ -166,6 +169,10 @@ Then render `GameProviders` with the `game` and `Player` with the story. Follow
 - `onFirstSceneReady` fires after the first scene is mounted and painted; hide an outer loading
   screen there.
 - `onError` receives `(error, errorInfo)`; surface a useful fallback instead of a blank player.
+
+For save-slot thumbnails, call `liveGame.captureImage(...)`. For a backlog or history UI, use
+`liveGame.getHistory()`, `getFuture()`, `restoreToHistory()`, `undo()` and `redo()`; each `say`
+entry carries the avatar URL shown for that line.
 
 When a custom dialog, menu, notification or NVL component is needed, read
 `references/player-and-ui.md` in full. Style with the host app's CSS/Tailwind system, keep text

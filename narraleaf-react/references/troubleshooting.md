@@ -7,13 +7,13 @@ Match the symptom first, then change the smallest thing that explains it.
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Peer warning for React or React DOM | Project is on React 18 or mismatched copies | Upgrade `react` and `react-dom` to 19+, ensure one resolved copy; reinstall the lockfile |
-| Peer warning for Motion | Project installed Motion 12+ | Install `motion@11` (`npm install motion@11`); 1.5.x declares `>=11 <12` |
+| Peer warning for Motion | Project installed Motion 12+ | Install `motion@11` (`npm install motion@11`); 1.5.1 declares `>=11 <12` |
 | `Module not found: client-only` or a server-only error | `GameProviders`/`Player` imported in a Server Component | Add `"use client"` to the component that renders them; keep layout/page server shell separate |
 | `Invalid hook call` / duplicate React context | Two React copies in the bundle, or a hook outside `GameProviders` | Deduplicate React/Motion in the package manager; call hooks below `GameProviders` |
-| `narraleaf-react` type errors after copying an old tutorial | The tutorial targets 0.9/older API | Check installed 1.5 declarations and update removed options; do not use `any` |
+| `narraleaf-react` type errors after copying an old tutorial | The tutorial targets 0.9/older API | Check installed 1.5.1 declarations and update removed options; do not use `any` |
 | Type error on `defaultTextColor`, `defaultMenuChoiceColor`, `defaultNametagColor` | Those fields were removed from `GameConfig` | Set defaults on `Texts`, `Nametag`, `GameMenu`/`Item`, or host CSS; pass custom components via `dialog`/`menu` |
 | Type error on `Sound.sync` or `play()` not blocking | `sync` was removed | Use `sound.play(0, { waitForEnd: true })` when the story must wait; otherwise `sound.play()` |
-| Type error on `FadeIn(1000, ...)` | 1.5 `FadeIn` takes an options object | Use `new FadeIn({ duration: 1000, offset: [0, 0] })`; `Dissolve` takes `{ duration }` |
+| Type error on `FadeIn(1000, ...)` | 1.5.1 `FadeIn` takes an options object | Use `new FadeIn({ duration: 1000, offset: [0, 0] })`; `Dissolve` takes `{ duration }` |
 
 ## Blank or frozen player
 
@@ -67,10 +67,13 @@ Match the symptom first, then change the smallest thing that explains it.
 | Background/image 404 | Wrong public path, base path or imported URL | Put static files under `public/` or import them; use the bundler's base URL when deployed under a subpath |
 | Image appears late on first show | Function layer or opaque URL not registered | Use enumerable layer variants or `scene.preloadImage(url)` |
 | Audio never starts on first click | Browser autoplay policy blocks sound before user interaction | Start audio from a user gesture (for example the first stage click or Start button) |
-| `play()` immediately advances to next line | Audio no longer blocks by default in 1.5 | Pass `{ waitForEnd: true }` to `play(0, { waitForEnd: true })` |
+| `play()` immediately advances to next line | Audio no longer blocks by default in 1.5.1 | Pass `{ waitForEnd: true }` to `play(0, { waitForEnd: true })` |
 | A custom `Sound` bus is silent or warns | Bus id not declared in `GameConfig.audioBuses` | Add the bus declaration; remember the tree is read when audio starts |
 | Restored image/CSS URL is rejected | Save contains an unsafe URL such as `javascript:` or a non-image `data:` URL | Store validated image HTTP(S)/safe paths; reject untrusted saves before `deserialize` |
-| `nlr-skeleton` project fails to type-check | Skeleton 0.0.7 pins `narraleaf-react@0.9` and old config | Upgrade `narraleaf-react@latest`, then migrate config/API using the current docs; prefer `assets/template/` |
+| `nlr-skeleton` project fails to type-check | Skeleton 0.0.7 pins `narraleaf-react@0.9` and old config | Upgrade to `narraleaf-react@1.5.1`, then migrate config/API using the current docs; prefer `assets/template/` |
+| `captureImage` throws "Player Element Not Mounted" | Called before the Player element is mounted | Call it after `onReady` or after the player component mounts, and verify `liveGame.getGameState()` |
+| A registered word renderer shows plain text | The id was not registered before the line played | Call `registerWordRenderer(id, Component)` before play, check `getWordRenderer(id)`, and clean up when the host unmounts |
+| Image or audio memory grows unexpectedly | The default preload plan retains assets, or audio cache references are still held | Tune the cache budgets, use a custom `preload` plan with `keep`/`pin`, and call `audioManager.retainOnly([...])` for the current scene |
 
 ## First diagnosis commands
 

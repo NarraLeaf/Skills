@@ -38,6 +38,28 @@ room.action([
 helpers. `FadeIn` takes `{ duration, offset?, easing? }`, where `offset` is a `[x, y]` pixel
 tuple; `Dissolve` takes `{ duration, easing? }`.
 
+### Parallax layers
+
+`Layer` and `Scene` support camera-relative parallax in 1.5.1:
+
+```ts
+import { Layer, Scene } from "narraleaf-react";
+
+const sky = new Layer("sky", { zIndex: -3, parallax: 0 });
+const hills = new Layer("hills", { zIndex: -2, parallax: 0.3 });
+const branches = new Layer("branches", { zIndex: 5, parallax: 1.4 });
+
+const street = new Scene("street", {
+  background: "/art/street.webp",
+  backgroundLayerParallax: 0.6,
+});
+```
+
+`parallax` defaults to `1`. A value of `0` stays fixed, values below `1` read as farther away, and
+values above `1` read as nearer. Pan and zoom are shared according to the factor, while rotation
+applies to every layer. A layer's own transform still applies in its local coordinate system.
+`Scene.backgroundLayerParallax` controls the scene's own background layer.
+
 ### Tag groups and layered images
 
 A static `Image` uses a string `src`. For pre-composited appearances, use a tag-based `src` with
@@ -183,7 +205,7 @@ scene.action([
 
 `preload()` puts the element on the stage without displaying it so buffering starts early.
 `pause`, `resume`, `stop` and `seek(seconds)` are available; `play()` waits for the clip to finish,
-while `resume()` does not. Video is marked beta in the current documentation.
+while `resume()` does not. Video playback is supported in 1.5.1.
 
 ## Preload and lifecycle
 
@@ -191,6 +213,7 @@ The player resolves and warms images ahead of display. The main configuration fi
 
 | Field | Default | Meaning |
 |---|---|---|
+| `preload` | built-in strategy | Custom `PreloadStrategy`; omit it to use `createDefaultPreloadStrategy(game)` |
 | `waitForPreload` | `true` | Hold the opening gate until the preload pass completes |
 | `preloadGate` | `"firstFrame"` | Wait for the opening frame (`"firstFrame"`) or the scene's full registered set (`"scene"`) |
 | `preloadAllImages` | `true` | Register every image the scene can discover; `false` predicts upcoming actions |
@@ -212,6 +235,71 @@ The three important signals are:
 If a scene contains many alternative images, `preloadGate: "scene"` avoids late reveals at the cost
 of slower entry; `"firstFrame"` starts faster and keeps warming the rest. `scene.preloadImage(...)`
 manually registers URLs the automatic strategy cannot see.
+
+### Custom preload strategy
+
+Set `GameConfig.preload` to a `PreloadStrategy` to replace what is planned and when it is warmed.
+The player keeps ownership of the image cache, budgets, mounted-element pins and the URL finally
+shown. When `preload` is omitted, the player uses the built-in strategy, available as
+`createDefaultPreloadStrategy(game)`.
+
+The root package exports `PreloadStrategy`, `PreloadPlan`, `PreloadEntry`, `PreloadMoment`,
+`PreloadResource`, `PreloadResourceType`, `PreloadBand`, `PreloadAcquisition` and
+`createDefaultPreloadStrategy`.
+
+```ts
+import type { PreloadPlan, PreloadStrategy } from "narraleaf-react";
+
+const preload: PreloadStrategy = {
+  plan(moment): PreloadPlan | null {
+    if (moment.kind !== "scene") return null;
+    return {
+      entries: [
+        { type: "image", src: "/art/room.webp", band: "gate", decode: true },
+      ],
+      audio: [],
+      keep: ["/art/room.webp"],
+    };
+  },
+  async acquire(resource, signal) {
+    return { url: resource.src, bytes: 0 };
+  },
+  onMissing(resource) {
+    console.warn("Unplanned asset", resource);
+  },
+};
+```
+
+- `plan(moment)` may be synchronous or asynchronous. `PreloadMoment` is either a `scene` moment or
+  an `advance` moment.
+- `PreloadPlan` has `entries`, optional `audio`, `video`, `keep` and `pin` collections. `PreloadEntry`
+  currently supports images and carries `band: "gate" | "soon" | "idle"` plus optional `decode`.
+- `acquire(resource, signal)` can replace the default fetch and object-URL flow. Return
+  `{ url, bytes?, release? }` or `null` to show the resource URL directly.
+- `onMissing(resource)` reports a resource the current plan did not cover. It is called at most once
+  per URL.
+- `preloadDelay`, `preloadConcurrency`, `preloadGate`, `preloadAllImages`,
+  `imageCacheBudgetBytes` and `decodedImageBudgetBytes` still configure the built-in strategy and
+  cache budgets.
+
+### Cache statistics and audio retention
+
+Inspect the image and audio caches through the live game state:
+
+```ts
+const imageStats = liveGame.getGameState()?.getImageCache()?.getStats();
+const audioStats = liveGame.getGameState()?.audioManager.getCacheStats();
+
+liveGame.getGameState()?.audioManager.retainOnly([theme, door]);
+```
+
+- Image cache statistics include `entries`, `blobBytes`, `decodedEntries`, `decodedBytes`, `pinned`
+  and `budget`.
+- Audio cache statistics include `entries`, `loading` and `decodedBytes`.
+- `retainOnly(sounds)` keeps the given audio clips and releases other cache references. A clip that
+  is still playing remains held by its playback token until the clip ends, and clips shared with
+  the previous scene are not released unnecessarily.
+- `AudioManager` is not a root export; access it through `liveGame.getGameState()?.audioManager`.
 
 ## Asset safety and save restoration
 

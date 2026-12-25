@@ -1,9 +1,9 @@
 # 蓝图节点：时间 · Time
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「时间 · Time」分类下的 15 个节点。标题是节点面板里显示的名字（中文 · English）。
+「时间 · Time」分类下的 15 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 15 nodes in the "Time" palette category, titled as the node palette shows them.
 

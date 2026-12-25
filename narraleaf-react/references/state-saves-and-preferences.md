@@ -58,7 +58,10 @@ type SavedGame = {
 
 Store the entire `SavedGame`, not just a persistent namespace. `meta.storyHash` ties a save to the
 story structure; changing scenes, branches or action order can make an old save incompatible.
-Text-only edits normally keep the non-strict hash, but do not rely on that for migrations.
+Text-only edits normally keep the non-strict hash, but do not rely on that for migrations. The
+engine-owned game state includes backlog history; when rendering it through `liveGame.getHistory()`,
+read the `avatar` field stored on each `type: "say"` entry rather than resolving the speaker's
+current avatar again.
 
 ## Save and load in React
 

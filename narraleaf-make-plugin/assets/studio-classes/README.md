@@ -6,12 +6,14 @@ nothing, with no error anywhere.
 
 | File | Stylesheet | Used by |
 |---|---|---|
-| `workspace.txt` | `dist/windows/workspace/index.css` | panels, editor tabs, dialogs, widget inspectors, the widget on the editor canvas |
-| `runtime.txt` | `dist/runtime/renderer.css` | widget renderers, overlays and inline text effects in Dev Mode, Preview and the shipped game |
+| `workspace.txt` | `dist/windows/workspace/index.css` | panels, editor tabs and dialogs; built-in widget inspectors and the widget canvas |
+| `runtime.txt` | `dist/runtime/renderer.css` | overlays and inline text effects in Dev Mode, Preview and the shipped game; built-in widget renderers |
 
-A widget's `render` runs in both places, so its classes must be in **both** files.
+A third-party framed plugin uses `workspace.txt` for editor panels, tabs and dialogs, and `runtime.txt`
+for runtime overlays and inline text effects. Built-in widget renderers are the only components that
+must use **both** files; third-party plugins cannot register widget renderers.
 
-Read out of NarraLeaf Studio **1.9.0** (macOS release build) on 2026-12-01. Classes come and go
+Read out of NarraLeaf Studio **2.0.0** (macOS release build). Classes come and go
 between releases; to check against the Studio you have installed, run:
 
 ```bash

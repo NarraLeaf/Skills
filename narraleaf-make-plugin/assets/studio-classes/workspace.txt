@@ -59,9 +59,13 @@
 !w-8
 !w-auto
 -bottom-1
+-bottom-1.5
 -bottom-2
+-bottom-px
 -left-1
+-left-1.5
 -m-0.5
+-m-1
 -mb-px
 -ml-1
 -ml-1.5
@@ -69,7 +73,6 @@
 -mr-1
 -mt-0.5
 -mt-1
--mt-1.5
 -mx-1
 -mx-2
 -mx-6
@@ -79,12 +82,14 @@
 -right-1
 -right-1.5
 -rotate-90
+-space-x-1.5
 -top-0.5
 -top-1
 -top-1.5
 -top-2
 -top-6
 -top-7
+-top-px
 -translate-x-1/2
 -translate-x-full
 -translate-y-1/2
@@ -105,6 +110,8 @@
 [&_button]:min-h-0
 [&_button]:rounded-none
 [&_button]:w-full
+[--nl-story-gutter:20px]
+[--nl-story-mark:0px]
 [-moz-appearance:textfield]
 [.narraleaf-scene-flow-connecting_&]:!opacity-100
 [appearance:textfield]
@@ -153,6 +160,7 @@ arrow-revert-change
 arrowclosed
 aspect-[16/9]
 aspect-[4/3]
+aspect-[8/5]
 aspect-square
 aspect-video
 auto-rows-fr
@@ -211,6 +219,8 @@ bg-fg-muted/80
 bg-fg-muted/85
 bg-fg-subtle
 bg-fg-subtle/50
+bg-fg/25
+bg-fg/70
 bg-fill
 bg-fill-strong
 bg-fill-subtle
@@ -232,10 +242,9 @@ bg-primary/60
 bg-primary/70
 bg-primary/80
 bg-primary/85
-bg-primary/[0.045]
 bg-primary/[0.08]
-bg-primary/[0.10]
 bg-primary/[0.12]
+bg-primary/[0.14]
 bg-primary/[0.15]
 bg-red-500
 bg-success
@@ -274,7 +283,6 @@ bg-warning/70
 bg-white
 bg-white/10
 bg-white/5
-bg-white/[0.02~0.03]
 block
 blockDecorations-block
 blockDecorations-container
@@ -306,6 +314,7 @@ border-danger/60
 border-danger/70
 border-danger/85
 border-dashed
+border-dotted
 border-edge
 border-edge-strong
 border-edge-subtle
@@ -339,6 +348,7 @@ border-primary/70
 border-primary/80
 border-primary/90
 border-r
+border-r-0
 border-r-2
 border-r-primary/70
 border-separate
@@ -366,6 +376,7 @@ border-warning/80
 border-white/10
 border-white/15
 border-white/20
+border-white/25
 border-white/85
 border-white/90
 border-x
@@ -373,9 +384,12 @@ border-y
 border-yellow-300/90
 bottom
 bottom-0
+bottom-0.5
 bottom-1
 bottom-1.5
+bottom-10
 bottom-2
+bottom-24
 bottom-3
 bottom-[14%]
 bottom-[8%]
@@ -513,6 +527,7 @@ current-line-margin-both
 currentFindMatch
 currentMove
 cursor
+cursor-auto
 cursor-block-outline-style
 cursor-col-resize
 cursor-crosshair
@@ -540,6 +555,7 @@ customcolor
 dark
 debug
 decoration-dotted
+decoration-fg-subtle
 decoration-fg-subtle/60
 decoration-primary
 decoration-solid
@@ -575,6 +591,7 @@ disabled
 disabled:bg-transparent
 disabled:cursor-default
 disabled:cursor-not-allowed
+disabled:cursor-wait
 disabled:group-hover:opacity-40
 disabled:hover:bg-fill
 disabled:hover:bg-fill-subtle
@@ -584,11 +601,9 @@ disabled:hover:bg-transparent
 disabled:hover:border-edge
 disabled:hover:text-fg-muted
 disabled:hover:text-fg-subtle
-disabled:hover:text-fg-subtle/70
 disabled:no-underline
 disabled:opacity-100
 disabled:opacity-25
-disabled:opacity-30
 disabled:opacity-40
 disabled:opacity-45
 disabled:opacity-50
@@ -635,7 +650,6 @@ edits-fadeout-decoration
 element-focused
 empty
 empty:before:content-[attr(data-placeholder)]
-empty:before:italic
 empty:before:text-fg-subtle
 enable-user-select
 enabled
@@ -671,7 +685,6 @@ findOptionsWidget
 findScope
 finish-snippet-placeholder
 first:border-t-0
-first:ml-0
 first:mt-0
 first:pt-0
 first:rounded-l-md
@@ -690,10 +703,12 @@ flex-wrap
 floating-menu-overlay-widget
 focus-inside
 focus-visible:!outline
+focus-visible:!outline-1
 focus-visible:!outline-2
 focus-visible:!outline-offset-1
 focus-visible:!outline-offset-2
 focus-visible:!outline-primary
+focus-visible:!outline-primary/60
 focus-visible:!ring-danger/40
 focus-visible:bg-fill
 focus-visible:bg-fill-subtle
@@ -705,10 +720,7 @@ focus-visible:outline-none
 focus-visible:pointer-events-auto
 focus-visible:ring-1
 focus-visible:ring-2
-focus-visible:ring-danger/40
 focus-visible:ring-edge-strong
-focus-visible:ring-fg/70
-focus-visible:ring-inset
 focus-visible:ring-primary/40
 focus-visible:ring-primary/50
 focus-visible:ring-primary/60
@@ -716,10 +728,12 @@ focus-visible:ring-primary/70
 focus-visible:text-fg
 focus-visible:text-fg-muted
 focus-visible:z-10
+focus-within:border-danger/70
 focus-within:border-primary/70
 focus-within:opacity-100
 focus-within:pointer-events-auto
 focus-within:ring-1
+focus-within:ring-danger/30
 focus-within:ring-primary/30
 focus:bg-fill-subtle
 focus:bg-primary/50
@@ -735,12 +749,7 @@ focus:border-transparent
 focus:outline-none
 focus:ring-1
 focus:ring-2
-focus:ring-edge-strong
-focus:ring-primary/30
 focus:ring-primary/40
-focus:ring-primary/50
-focus:ring-primary/60
-focus:ring-primary/70
 focus:text-fg
 focused
 fold-unchanged
@@ -770,10 +779,12 @@ gap-8
 gap-px
 gap-x-1
 gap-x-1.5
+gap-x-12
 gap-x-2
 gap-x-2.5
 gap-x-3
 gap-x-4
+gap-x-5
 gap-x-6
 gap-x-8
 gap-y-0.5
@@ -796,10 +807,10 @@ grid
 grid-cols-1
 grid-cols-2
 grid-cols-3
+grid-cols-4
 grid-cols-[1fr_1fr_1.15fr]
 grid-cols-[auto_minmax(0,1fr)]
 grid-cols-[minmax(0,1fr)_72px]
-grid-cols-[minmax(0,1fr)_76px]
 grid-cols-[minmax(0,1fr)_92px]
 grid-cols-[minmax(0,1fr)_auto]
 grid-cols-[minmax(2.5rem,auto)_minmax(0,1fr)]
@@ -817,18 +828,20 @@ grid-rows-[40px,1fr]
 group
 group-disabled:text-fg-muted
 group-focus-visible:border-primary
-group-focus-within/outline-row:opacity-100
 group-focus-within/scene:invisible
 group-focus-within:opacity-100
 group-focus-within:pointer-events-auto
-group-has-[:focus-visible]/outline-row:flex
+group-has-[:focus-visible]/outline-row:opacity-100
+group-has-[:focus-visible]/outline-row:pointer-events-auto
 group-header
+group-hover/behaviour:opacity-100
 group-hover/cell:block
 group-hover/change:opacity-100
 group-hover/chip:inline
+group-hover/comment:opacity-100
 group-hover/help:opacity-100
-group-hover/outline-row:flex
 group-hover/outline-row:opacity-100
+group-hover/outline-row:pointer-events-auto
 group-hover/scene:invisible
 group-hover/scene:opacity-100
 group-hover/script:opacity-100
@@ -848,9 +861,11 @@ group-hover:pointer-events-auto
 group-hover:text-fg-subtle
 group-hover:text-primary
 group-open:rotate-90
+group/behaviour
 group/cell
 group/change
 group/chip
+group/comment
 group/help
 group/outline-row
 group/scene
@@ -899,6 +914,8 @@ h-[1.3em]
 h-[100vh]
 h-[104px]
 h-[112px]
+h-[19.75rem]
+h-[19rem]
 h-[1px]
 h-[200px]
 h-[26px]
@@ -976,7 +993,6 @@ hover:bg-primary/90
 hover:bg-success/25
 hover:bg-success/30
 hover:bg-surface
-hover:bg-surface-overlay
 hover:bg-surface-raised
 hover:bg-transparent
 hover:bg-warning/10
@@ -1000,6 +1016,7 @@ hover:cursor-grab
 hover:opacity-100
 hover:opacity-80
 hover:opacity-90
+hover:outline-edge-strong
 hover:scale-110
 hover:shadow-lg
 hover:text-danger
@@ -1058,6 +1075,7 @@ inputarea
 insert-button
 insert-sign
 inset-0
+inset-2
 inset-6
 inset-x-0
 inset-x-3
@@ -1096,6 +1114,7 @@ leading-4
 leading-5
 leading-6
 leading-7
+leading-[14px]
 leading-none
 leading-normal
 leading-relaxed
@@ -1113,6 +1132,7 @@ left-3
 left-6
 left-[17px]
 left-full
+left-px
 lg:inline
 lh-odd
 light
@@ -1163,11 +1183,13 @@ max-h-64
 max-h-72
 max-h-80
 max-h-96
-max-h-[28rem]
+max-h-[220px]
 max-h-[360px]
 max-h-[420px]
 max-h-[46vh]
+max-h-[50vh]
 max-h-[560px]
+max-h-[60vh]
 max-h-[640px]
 max-h-[90vh]
 max-h-[calc(90vh-140px)]
@@ -1182,10 +1204,10 @@ max-w-3xl
 max-w-40
 max-w-4xl
 max-w-56
+max-w-60
 max-w-6xl
 max-w-72
 max-w-80
-max-w-[10ch]
 max-w-[12rem]
 max-w-[13rem]
 max-w-[16ch]
@@ -1203,12 +1225,13 @@ max-w-[280px]
 max-w-[30%]
 max-w-[300px]
 max-w-[40vw]
+max-w-[420px]
 max-w-[45%]
 max-w-[500px]
+max-w-[640px]
 max-w-[65%]
 max-w-[720px]
 max-w-[7em]
-max-w-[7rem]
 max-w-[80%]
 max-w-[80vw]
 max-w-[8rem]
@@ -1230,6 +1253,7 @@ mb-1
 mb-1.5
 mb-10
 mb-2
+mb-2.5
 mb-3
 mb-4
 mb-5
@@ -1304,6 +1328,7 @@ min-w-[1.75rem]
 min-w-[100px]
 min-w-[10rem]
 min-w-[120px]
+min-w-[14px]
 min-w-[200px]
 min-w-[220px]
 min-w-[240px]
@@ -1447,6 +1472,7 @@ mt-1.5
 mt-10
 mt-12
 mt-2
+mt-2.5
 mt-3
 mt-4
 mt-6
@@ -1493,6 +1519,7 @@ nl-dock-divider--active
 nl-dock-divider--x
 nl-dock-divider--y
 nl-dock-focused
+nl-dock-header
 nl-drag-source
 nl-edge-fade
 nl-editor-sidebar-surface
@@ -1505,6 +1532,7 @@ nl-frame-body
 nl-frame-sticky
 nl-frame-surface
 nl-has-workspace-bg
+nl-modal-backdrop
 nl-motion-keep
 nl-no-scrollbar
 nl-off-page-veil
@@ -1524,6 +1552,7 @@ nl-story-row-content
 nl-studio
 nl-text-runs
 nl-text-select-suspended
+nl-titlebar
 nl-translation-field
 nl-window-content-layer
 no-docs
@@ -1577,6 +1606,7 @@ outline-offset-4
 outline-primary
 outline-primary/60
 outline-primary/70
+outline-transparent
 outline-white/20
 overflow-auto
 overflow-clip
@@ -1587,6 +1617,7 @@ overflow-x-auto
 overflow-x-hidden
 overflow-x-visible
 overflow-y-auto
+overflow-y-hidden
 overlay
 overlayWidgets
 overloads
@@ -1609,6 +1640,7 @@ pb-0.5
 pb-1
 pb-1.5
 pb-10
+pb-16
 pb-2
 pb-2.5
 pb-3
@@ -1641,7 +1673,6 @@ pl-[var(--nl-story-gutter)]
 place-items-center
 placeholder
 placeholder-fg-subtle
-placeholder:italic
 placeholder:text-fg-subtle
 pointer-events-auto
 pointer-events-disabled
@@ -1653,6 +1684,7 @@ pr-1
 pr-1.5
 pr-10
 pr-11
+pr-12
 pr-2
 pr-3
 pr-3.5
@@ -1696,6 +1728,7 @@ py-1
 py-1.5
 py-10
 py-12
+py-16
 py-2
 py-2.5
 py-3
@@ -1838,9 +1871,9 @@ ring-offset-1
 ring-offset-2
 ring-offset-surface
 ring-offset-surface-raised
+ring-offset-surface-sunken
 ring-primary
 ring-primary/20
-ring-primary/25
 ring-primary/30
 ring-primary/40
 ring-primary/45
@@ -1909,6 +1942,7 @@ selecto-area
 selecto-line
 selecto-selection
 self-center
+self-end
 self-start
 self-stretch
 separator
@@ -1918,12 +1952,10 @@ severity-icon
 shadow
 shadow-2xl
 shadow-[-8px_0_24px_rgba(0,0,0,0.35)]
-shadow-[0_0_0_1px_rgb(var(--nl-primary)/0.22)]
 shadow-[0_0_20px_rgba(234,179,8,0.18)]
 shadow-[0_0_24px_rgba(64,168,196,0.18)]
 shadow-[0_12px_40px_rgba(0,0,0,.28)]
 shadow-[0_6px_32px_rgba(0,0,0,0.4)]
-shadow-[inset_2px_0_0_rgb(var(--nl-primary)/0.55)]
 shadow-black/20
 shadow-black/30
 shadow-lg
@@ -1938,7 +1970,6 @@ showUnused
 shows-details
 shrink
 shrink-0
-shrink-[100]
 side-by-side
 signature
 signature-label
@@ -1950,7 +1981,6 @@ sm:grid-cols-3
 sm:grid-cols-4
 snippet-placeholder
 source
-space-y-0
 space-y-0.5
 space-y-1
 space-y-1.5
@@ -2023,7 +2053,6 @@ text-2xl
 text-2xs
 text-3xl
 text-4xl
-text-[10px|11px]
 text-[12.5px]
 text-amber-100/95
 text-amber-950
@@ -2062,7 +2091,6 @@ text-red-300
 text-red-400
 text-right
 text-search-provider-messages
-text-slate-500
 text-sm
 text-success
 text-success/75
@@ -2082,6 +2110,7 @@ text-white/50
 text-white/60
 text-white/70
 text-white/80
+text-white/85
 text-white/90
 text-xl
 text-xs
@@ -2102,11 +2131,13 @@ top-0
 top-1
 top-1.5
 top-1/2
+top-12
 top-14
 top-2
 top-3
 top-6
 top-7
+top-9
 top-[14px]
 top-[calc(var(--nl-window-titlebar-height)+1rem)]
 top-full
@@ -2119,13 +2150,9 @@ tracking-[0.2em]
 tracking-[0.3em]
 tracking-normal
 tracking-wide
-tracking-wider
-tracking-widest
 transform
 transition
 transition-[background-color,box-shadow,color,opacity]
-transition-[background-color,box-shadow,opacity,height]
-transition-[height,opacity]
 transition-[margin]
 transition-[rotate]
 transition-[width,background-color]
@@ -2147,6 +2174,7 @@ ui-editor-surface
 ui-image-crop-mask
 underline
 underline-offset-2
+underline-offset-4
 unicode-highlight
 updating
 uppercase
@@ -2179,6 +2207,7 @@ w-16
 w-2
 w-2.5
 w-2/3
+w-2/5
 w-20
 w-24
 w-28
@@ -2208,12 +2237,14 @@ w-[104px]
 w-[128px]
 w-[160px]
 w-[18px]
+w-[216px]
 w-[220px]
 w-[26rem]
 w-[280px]
 w-[288px]
 w-[320px]
 w-[340px]
+w-[360px]
 w-[4.5rem]
 w-[40%]
 w-[42%]
@@ -2239,6 +2270,7 @@ w-px
 w-screen
 warning
 warningMessage
+whitespace-normal
 whitespace-nowrap
 whitespace-pre
 whitespace-pre-line

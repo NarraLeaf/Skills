@@ -1,10 +1,10 @@
 # 界面控件与属性面板 · Widgets and their properties
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-界面编辑器里可以插入的每种控件：属性面板里有哪些标签页和字段（含字段下方的提示），控件自己的蓝图能用哪些事件开头，以及只对它生效的节点。
-节点后面括号里是它在 `blueprint-nodes/` 下所在的文件名。
+界面编辑器里可以插入的每种控件：属性面板里有哪些标签页和字段（含字段下方的提示），控件自己的蓝图能用哪些事件开头，以及只对它生效的节点
+节点后面括号里是它在 `blueprint-nodes/` 下所在的文件名
 
 Every widget the interface editor can insert: the tabs and fields of its properties panel, the events its own blueprint can start from, and the nodes that only work on it. The word in brackets after a node is its file under `blueprint-nodes/`.
 
@@ -14,14 +14,8 @@ Every widget the interface editor can insert: the tabs and fields of its propert
 
 ### 属性面板 · Properties：属性 · Properties
 
-- **子级布局 · Child layout**
-  - 模式 · Mode（选项 · options：自由（绝对定位子级） / 堆叠（弹性） / 滚动 · Free (absolute children) / Stack (flex) / Scroll）
-  - 滚动轴 · Scroll axis（选项 · options：垂直 / 水平 · Vertical / Horizontal）
-  - 方向 · Direction（选项 · options：垂直堆叠 / 水平堆叠 · Vertical stack / Horizontal stack）
-  - 换行 · Wrap
   - 对齐（交叉轴） · Align (cross axis)（选项 · options：起始 / 居中 / 末端 · Start / Center / End）
   - 对齐（主轴） · Justify (main axis)（选项 · options：起始 / 居中 / 末端 / 两端对齐 / 环绕对齐 · Start / Center / End / Space between / Space around）
-  - 溢出 · Overflow（选项 · options：隐藏 / 可见 · Hidden / Visible）
 - **外观 · Appearance**
 
 ### 属性面板 · Properties：交互 · Interaction

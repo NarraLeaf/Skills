@@ -18,14 +18,14 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.0",
-    "narraleaf-studio": "^1.0.0",
+    "narraleaf-studio": "^2.0.0",
     "typescript": "^5.7.0"
   },
   "narraleaf": {
     "categories": [
       "blueprint"
     ],
-    "studioVersion": ">=0.0.1",
+    "studioVersion": ">=2.0.0",
     "locales": {
       "zh-CN": {
         "name": "入门插件",

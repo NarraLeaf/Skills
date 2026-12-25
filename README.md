@@ -12,12 +12,13 @@
 
 <p align="center">English | <a href="README.zh-CN.md">简体中文</a></p>
 
-> This project is currently in the early stages of development.
+NarraLeaf Skills provides the guidance an AI agent needs to make a complete, playable visual
+novel in [NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio), with each edit appearing
+live in the open project. It works with any agent that speaks MCP (the Model Context Protocol):
+Claude Code, Claude Desktop, opencode, Codex, Cursor, Gemini CLI and others.
 
-NarraLeaf Skills lets an AI agent make a complete, playable visual novel in
-[NarraLeaf Studio](https://github.com/NarraLeaf/NarraLeaf-Studio) while you watch every edit land in
-the open project. It works with any agent that speaks MCP (the Model Context Protocol): Claude Code,
-Claude Desktop, opencode, Codex, Cursor, Gemini CLI and others.
+This repository targets Studio 2.0.0, Player 1.0.0, Team 1.2.0 and NarraLeaf React 1.5.1 stable
+releases.
 
 Studio does the work; these skills tell the agent how. Studio's built-in MCP server gives the
 agent tools to create projects, import assets, write scenes, restyle the interface, playtest and
@@ -26,33 +27,32 @@ writes, the interface conventions it keeps and the traps to avoid.
 
 ## Features
 
-- **A whole game, not a demo.** From a brief, a script and a folder of art to a game that builds:
-  project, assets, characters, branching story, a restyled interface, translations, voice, gallery,
+- **Complete game workflow.** From a brief, a script and a folder of art to a buildable game:
+  project, assets, characters, branching story, restyled interface, translations, voice, gallery,
   verification and packaging.
-- **Watched, not hidden.** Every edit lands live in the Studio you have open, and most edits are one
-  undo step. The few that are not (project settings, the palette, renaming a scene, choosing the
+- **Live visibility and undo.** Every edit appears live in the open Studio project, and most edits are
+  one undo step. The few that are not (project settings, the palette, renaming a scene, choosing the
   entry scene, importing or generating assets) have no undo in Studio's own editors either (in a
-  team project only project settings lack one);
-  `narraleaf-make-game/SKILL.md` lists them by tool. The status bar shows what the agent is editing,
-  and you can pause it at any moment.
-- **Any agent.** The guide is plain Markdown with an open `SKILL.md` format, and Studio's server also
-  serves it to agents that have no skill support at all.
+  Team project only project settings lack one); `narraleaf-make-game/SKILL.md` lists them by tool.
+  The status bar shows the agent's current edit and supports pausing the agent.
+- **Agent compatibility.** The guide is plain Markdown with an open `SKILL.md` format, and Studio's
+  server also serves it to agents that have no skill support at all.
 - **Ready-made connections.** Settings for Claude Code, Claude Desktop, opencode, Codex, Cursor and
   Gemini CLI in [`mcp-configs/`](mcp-configs/).
-- **Plugins too.** A second skill, `narraleaf-make-plugin`, takes a one-sentence request to a Studio
-  plugin that builds, installs and can be listed in the plugin store, with its interface built to
+- **Plugin authoring.** `narraleaf-make-plugin` turns a natural-language request into a buildable,
+  installable Studio plugin that can be submitted to the plugin store, with its interface built to
   Studio's own design system. It needs no MCP connection.
-- **React too.** `narraleaf-react` guides an agent through building an interactive story in an
+- **React authoring.** `narraleaf-react` guides an agent through building an interactive story in an
   existing React or Next.js app: current dependencies, the client boundary, scenes and branching,
-  custom dialog/menu UI, saves, preferences and browser verification. It includes a Vite + React 19
-  starter and needs no MCP connection.
+  custom dialog/menu UI, saves, preferences, preload strategies, parallax, word renderers, image
+  capture, cache controls and browser verification. It includes a Vite + React 19 starter and needs
+  no MCP connection.
 
 > **Porting a Ren'Py game has moved.** The `narraleaf-port-renpy` skill is no longer in this
 > repository. It now lives in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf), together with the
 > Ren2Leaf wizard itself: a local tool that scans the Ren'Py game, captures its screens and writes
 > the hand-over pack the agent reads alongside the skill. Install it from there; it still needs `narraleaf-make-game` from this
-> repository, and its own warnings (porting is experimental, and running a Ren'Py game runs a
-> program on your computer) are in that repository's README.
+> repository; usage notes and safety considerations are in that repository's README.
 
 ```
 NarraLeaf-Skills/
@@ -279,8 +279,7 @@ voice recordings to the lines they belong to:
 ### 5. Make a plugin
 
 `narraleaf-make-plugin` is a separate skill for writing Studio plugins: new panels and editor tabs,
-blueprint nodes, interface widgets, story commands, dialogue text effects, game-side behaviour and
-tools for agents. Install it like the game skill (`npx skills add NarraLeaf/Skills -g --skill
+blueprint nodes, story commands, dialogue text effects, game-side behaviour and tools for agents. Install it like the game skill (`npx skills add NarraLeaf/Skills -g --skill
 narraleaf-make-plugin`, or copy the folder by hand; Studio's *Install Agent Skill* installs only
 `narraleaf-make-game`). It works in any agent that can run commands in a folder, and does not need
 the MCP connection, though the agent uses it to check an installed plugin when it is there.
@@ -293,8 +292,8 @@ registry's template, writes the plugin, type-checks, builds and checks it, and t
 install it (**Launcher -> Plugins -> Install from folder**, then approve its permissions). Any panel
 or dialog it builds follows Studio's design rules, which the skill carries in
 `references/plugin-ui-design.md`, and `scripts/check-plugin.mjs` checks that every class it uses
-exists in Studio's stylesheet. When you ask, it publishes the plugin from its own repository and
-opens the registration pull request for the [plugin store](https://github.com/NarraLeaf/Plugins).
+exists in Studio's stylesheet. After explicit authorization, it publishes the plugin from its own
+repository and opens the registration pull request for the [plugin store](https://github.com/NarraLeaf/Plugins).
 
 ### 6. Make a NarraLeaf React app
 

@@ -19,8 +19,7 @@ in [Ren2Leaf](https://github.com/MewBaka/Ren2Leaf), with the wizard that prepare
 pack. Tell the user where to get it; it builds on the steps of `narraleaf-make-game`.
 
 When the user wants to make, change, package or publish a NarraLeaf Studio **plugin** (a panel, a
-blueprint node, an interface widget, a story command, a text effect, game-side behaviour or agent
-tools), read `narraleaf-make-plugin/SKILL.md` and follow its steps. Before writing any plugin
+blueprint node, a story command, a text effect, game-side behaviour or agent tools), read `narraleaf-make-plugin/SKILL.md` and follow its steps. Before writing any plugin
 interface, read `narraleaf-make-plugin/references/plugin-ui-design.md` in full: plugin UI follows
 Studio's own design system.
 

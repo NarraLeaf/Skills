@@ -1,9 +1,9 @@
 # 蓝图节点：列表 · List
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「列表 · List」分类下的 32 个节点。标题是节点面板里显示的名字（中文 · English）。
+「列表 · List」分类下的 32 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 32 nodes in the "List" palette category, titled as the node palette shows them.
 

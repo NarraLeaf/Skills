@@ -1,9 +1,9 @@
 # NarraLeaf Studio 目录 · Catalogue
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-从 Studio 源码生成的参考目录，所有名称都和 Studio 界面上显示的一致（中文 · English）。回答「某个功能叫什么、在哪、怎么用」时先查这里。
+从 Studio 源码生成的参考目录，所有名称都和 Studio 界面上显示的一致（中文 · English）。回答「某个功能叫什么、在哪、怎么用」时先查这里
 
 A reference generated from the Studio source. Every name matches what Studio's interface shows (Chinese · English). Look here first for what a feature is called, where it is and how it is used.
 

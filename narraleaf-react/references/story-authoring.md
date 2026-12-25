@@ -118,6 +118,29 @@ scene.action([
 For dynamic text, use a persistent value's `.get(key)` / `.toWord(key)` or a function-backed
 `Word`. For conditional text, use `persistent.conditional(condition, whenTrue, whenFalse)`.
 
+### Registered word renderers
+
+A `Word` can name a renderer by id instead of carrying a React component. Register it before the
+line plays:
+
+```tsx
+import { registerWordRenderer, Word } from "narraleaf-react";
+
+const release = registerWordRenderer("glossary", GlossaryTerm, {
+  interactive: false,
+});
+
+scene.action([
+  narra.say([new Word("以太浓度", { render: "glossary", data: { entry: "aether" } })]),
+]);
+```
+
+`interactive` defaults to `true`, so the renderer receives clicks that would otherwise advance the
+line. Set `interactive: false` for a purely visual effect so clicks continue to advance the dialogue.
+Registering the same id again replaces the component, and `registerWordRenderer` returns a cleanup
+function. `unregisterWordRenderer(id)` and `getWordRenderer(id)` are also exported. An unregistered
+id falls back to plain text and logs one warning.
+
 ## Choices and conditions
 
 ```ts
@@ -215,7 +238,7 @@ scene.action([
 
 `Dissolve` takes `{ duration, easing? }`; `FadeIn` takes `{ duration, offset?, easing? }` with an
 offset tuple `[x, y]`. If an old example passes a positional origin to `FadeIn` or a string
-duration where an options object is expected, update it to the 1.5 signature.
+duration where an options object is expected, update it to the 1.5.1 signature.
 
 ## Imports and type-checking
 

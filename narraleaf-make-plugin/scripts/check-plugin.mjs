@@ -4,13 +4,15 @@
  *
  *   node check-plugin.mjs <plugin-dir> [--classes <dir-with-workspace.txt-and-runtime.txt>]
  *
+ * This is an auxiliary check, not Studio's complete manifest validator. It does not reject
+ * unknown `contributes` keys or reproduce every schema rule; Studio's installer is authoritative.
+ *
  * What it checks (errors fail the run, warnings do not):
  *
- *  1. manifest.json: shape, id and version patterns, entries, declared files present, and the
- *     package.json version agreeing with it.
- *  2. Contributed ids: every `${PLUGIN_ID}.x` / `${app.plugin.id}.x` written as a `type:` in the
- *     source is declared in contributes.blueprintNodes or contributes.widgets (Studio throws at
- *     load otherwise).
+ *  1. manifest.json: basic shape, id and version patterns, entries, declared files present, and
+ *     the package.json version agreeing with it.
+ *  2. Blueprint-node ids: every `${PLUGIN_ID}.x` / `${app.plugin.id}.x` written as a `type:` in
+ *     the source is declared in contributes.blueprintNodes (Studio throws at load otherwise).
  *  3. Tailwind classes: a plugin ships no CSS. Its markup can only use classes Studio's own
  *     stylesheet already contains - the workspace stylesheet for editor UI, the game's stylesheet
  *     for anything the runtime entry draws. A class missing from it does nothing, silently.
@@ -97,6 +99,9 @@ for (const [code, text] of Object.entries(manifest.localized ?? {})) {
         error("manifest.json", `localized["${code}"] needs a name or a description`);
     }
 }
+if (Array.isArray(contributes.widgets) && contributes.widgets.length > 0) {
+    warn("manifest.json", "contributes.widgets is for built-in Studio plugins; third-party framed plugins cannot register an editor-side widget surface");
+}
 for (const listKey of ["blueprintNodes", "widgets", "inlineTextEffects", "runtimeData", "tests", "reservedSaveIds"]) {
     for (const value of Array.isArray(contributes[listKey]) ? contributes[listKey] : []) {
         if (typeof value !== "string" || !value.startsWith(`${id}.`)) {
@@ -177,8 +182,18 @@ function stripComments(text) {
     return text.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`])\/\/[^\n]*/g, "$1");
 }
 
+const forbiddenWidgetRegistration = /\bapp\.services\.widgets\.register(?:Many)?\s*\(/;
+for (const file of studioFiles) {
+    const text = stripComments(fs.readFileSync(file, "utf8"));
+    const match = forbiddenWidgetRegistration.exec(text);
+    if (match) {
+        const line = text.slice(0, match.index).split("\n").length;
+        error(`${rel(file)}:${line}`, "third-party framed plugins cannot register editor-side widgets; use app.services.widgets.get/list/has only");
+    }
+}
+
 // ---- 2. contributed ids ---------------------------------------------------------------------------
-const declaredTypes = new Set([...(contributes.blueprintNodes ?? []), ...(contributes.widgets ?? [])]);
+const declaredTypes = new Set(contributes.blueprintNodes ?? []);
 for (const file of allFiles) {
     const text = stripComments(fs.readFileSync(file, "utf8"));
     const re = /\btype\s*:\s*(?:`\$\{\s*(?:PLUGIN_ID|app\.plugin\.id|[A-Z_]+_ID)\s*\}\.([^`]+)`|["']([^"']+)["'])/g;
@@ -187,7 +202,7 @@ for (const file of allFiles) {
         if (!type.startsWith(`${id}.`) || /\$\{/.test(type)) continue;
         if (!declaredTypes.has(type)) {
             const line = text.slice(0, match.index).split("\n").length;
-            error(`${rel(file)}:${line}`, `"${type}" is registered but not listed in contributes.blueprintNodes or contributes.widgets`);
+            error(`${rel(file)}:${line}`, `"${type}" is registered but not listed in contributes.blueprintNodes`);
         }
     }
 }
@@ -216,7 +231,8 @@ for (const file of allFiles) {
     const inStudio = studioFiles.has(file);
     const inRuntime = runtimeFiles.has(file);
     // Studio's design rules are for the editor's own UI. A file the runtime entry also reaches draws
-    // the game (a widget renderer shared by both entries), which follows the author's game design.
+    // the game (for example an overlay or inline text effect shared by both entries), which follows
+    // the author's game design.
     const editorOnly = inStudio && !inRuntime;
     const where = line => `${rel(file)}:${line}`;
 

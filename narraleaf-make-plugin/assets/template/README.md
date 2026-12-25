@@ -1,7 +1,7 @@
 # Starter Plugin
 
-A minimal NarraLeaf Studio plugin: one blueprint node, registered on both the
-studio and runtime targets from a single shared definition.
+A minimal NarraLeaf Studio 2.0.0 plugin: one blueprint node, registered on both
+the studio and runtime targets from a single shared definition.
 
 This directory is a complete repository. Copy it into a new repository of your
 own to begin:

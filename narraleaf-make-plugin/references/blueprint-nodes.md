@@ -85,6 +85,9 @@ execute(ctx) => { nextPort?, nextPorts?, outputValues? } | void | Promise<...>
 | `game` | The same capability-gated `app.game` the runtime `setup` received. |
 
 - Return `nextPort` (the exec output to continue from) and `outputValues` keyed by output pin id.
+- `resolveInput` is not lazy. In a framed plugin, Studio evaluates every wired data input before
+  calling `execute`, and every connected node runs even when the current branch does not use its
+  value.
 - `ctx.game` domains exist only when declared in `contributes.runtimeCapabilities`, and **all of
   them are absent in the editor** (the node also runs there for preview). Always degrade:
   `await ctx.game.store?.set(key, value)`.

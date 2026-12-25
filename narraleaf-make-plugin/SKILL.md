@@ -1,15 +1,17 @@
 ---
 name: narraleaf-make-plugin
-description: Make a NarraLeaf Studio plugin from a one-sentence request - understand what the author wants, map it onto the plugin API (panels, editor tabs, blueprint nodes, interface widgets, story commands, text effects, game events, agent tools), scaffold the repository, write it, build and check it, have it installed, and publish it to the plugin store. Any plugin GUI is built to Studio's own design system, which this skill carries. Use when the user wants to create, extend, fix, package or publish a NarraLeaf Studio plugin, mentions narraleaf-studio/plugin, narraleaf-studio/runtime, definePlugin, manifest.json contributes, or the NarraLeaf plugin registry.
+description: Make a NarraLeaf Studio 2.0.0 plugin from a one-sentence request - understand what the author wants, map it onto the plugin API (panels, editor tabs, blueprint nodes, story commands, text effects, game events, agent tools, and read-only widget inspection), scaffold the repository, write it, build and check it, have it installed, and publish it to the plugin store. Any plugin GUI is built to Studio's own design system, which this skill carries. Use when the user wants to create, extend, fix, package or publish a NarraLeaf Studio plugin, mentions narraleaf-studio/plugin, narraleaf-studio/runtime, definePlugin, manifest.json contributes, or the NarraLeaf plugin registry.
 ---
 
 # Make a NarraLeaf Studio plugin
 
 NarraLeaf Studio is a desktop visual-novel editor. A plugin adds to it: editor UI (panels, editor
-tabs, actions), things authors place or write (blueprint nodes, interface widgets, story commands,
-text effects), behaviour inside the game, and tools for AI agents. Your job is to take a request as
-short as one sentence - "a dice roller for the story", "a panel that tracks which CGs are done" - to
-a plugin that builds, installs and works, and, when asked, to publish it.
+tabs, actions), things authors place or write (blueprint nodes, story commands, text effects),
+behaviour inside the game, and tools for AI agents. A third-party plugin runs its studio entry in a
+framed runtime and cannot add interface widgets or reach the workspace DOM/React tree; it may only
+read registered widget types through `app.services.widgets.get/list/has`. Your job is to take a
+request as short as one sentence - "a dice roller for the story", "a panel that tracks which CGs are
+done" - to a plugin that builds, installs and works, and, when asked, to publish it.
 
 This file is the order of work. Detail lives in the reference chapters; read a chapter before the
 step that needs it.
@@ -18,10 +20,10 @@ step that needs it.
 |---|---|---|
 | Capability map | step 2, turning the request into API calls | `references/capability-map.md` |
 | Manifest | writing `manifest.json` | `references/manifest.md` |
-| Studio entry API | writing `src/main.tsx` (panels, storage, i18n, actions, agent tools) | `references/studio-api.md` |
+| Studio entry API | writing `src/main.tsx` (framed execution, panels, storage, i18n, actions, agent tools) | `references/studio-api.md` |
 | Runtime entry API | writing `src/runtime.ts` (game behaviour, capabilities, events) | `references/runtime-api.md` |
 | Blueprint nodes | any node | `references/blueprint-nodes.md` |
-| Widgets, story commands, text effects | a widget, a story line, a text effect, a text-editor contribution | `references/widgets-and-story.md` |
+| Story commands, text effects | a story line, a text effect, a text-editor contribution | `references/widgets-and-story.md` |
 | **Plugin UI design** | **any TSX that renders in the editor** | `references/plugin-ui-design.md` |
 | Build, install, publish | step 5 onwards | `references/publish.md` |
 | Troubleshooting | anything misbehaves | `references/troubleshooting.md` |
@@ -32,8 +34,11 @@ Scripts (Node.js 18+; run them with the path to this skill folder):
 | Script | Does |
 |---|---|
 | `scripts/scaffold.mjs` | Creates the plugin repository from the bundled registry template |
-| `scripts/check-plugin.mjs` | Checks manifest, declarations, Tailwind classes, design and copy rules |
+| `scripts/check-plugin.mjs` | Runs auxiliary static checks for manifest shape, declarations, Tailwind classes, design and copy rules |
 | `scripts/extract-studio-classes.mjs` | Re-reads the class lists from the user's installed Studio |
+
+`check-plugin.mjs` is an auxiliary check, not Studio's full manifest validator. Studio's installer
+remains authoritative and validates the complete schema, including unknown `contributes` keys.
 
 ## Ground rules
 
@@ -42,19 +47,23 @@ Scripts (Node.js 18+; run them with the path to this skill folder):
    plugin cannot do") and offer the nearest thing it can do.
 2. **Never import Studio internals** (`@/...`, Electron, Node built-ins, `getInterface()`). Only
    `narraleaf-studio/plugin`, `narraleaf-studio/runtime`, React, and packages you bundle.
-3. **Prefix and declare.** Every contributed id starts with `<plugin id>.`; every node, widget, text
-   effect, test and agent tool is listed in `manifest.json` `contributes`.
-4. **The UI follows Studio's design system.** Before writing any editor-side TSX, read
+3. **Respect the framed studio entry.** A third-party studio entry runs in its own frame and cannot
+   access the workspace DOM, React tree, Studio modules or another plugin. It cannot register a new
+   interface widget or Studio editor surface: `app.services.widgets.register` throws. Use
+   `app.services.widgets.get/list/has` only for read-only inspection of registered widget types.
+4. **Prefix and declare.** Every contributed id starts with `<plugin id>.`; every node, text effect,
+   test and agent tool is listed in `manifest.json` `contributes`.
+5. **The UI follows Studio's design system.** Before writing any editor-side TSX, read
    `references/plugin-ui-design.md` in full. Use the `ui` kit, semantic tokens, `sm` controls in
    panels, only classes that exist in Studio's stylesheet, `data-tip` instead of `title`, the
    freeze guard on every write, and en/zh/ja copy by Studio's rules. This is not optional styling;
    a plugin that looks foreign is unfinished.
-5. **Least privilege.** Declare only the runtime capabilities, hosts and permissions the feature
+6. **Least privilege.** Declare only the runtime capabilities, hosts and permissions the feature
    uses. Each one is shown to the author at install.
-6. **Outward steps need the user's yes.** Installing in Studio is the user's action (an approval
+7. **Outward steps need the user's yes.** Installing in Studio is the user's action (an approval
    window). Creating repositories, pushing, tagging, releasing and opening registry pull requests
    publish the user's work: confirm each one first.
-7. **Say what you are about to do** before each step, and what you did after it.
+8. **Say what you are about to do** before each step, and what you did after it.
 
 ## Step 1 - Understand the request
 
@@ -62,8 +71,8 @@ From the user's sentence, work out:
 
 - **Who uses it**: the author in the editor, the player in the game, or both.
 - **Where it appears**: a side panel, an editor tab, a toolbar action, a node in the blueprint
-  palette, a widget in the interface editor, a line in the story, a text effect, the game screen,
-  an AI agent's tool list.
+  palette, a line in the story, a text effect, the game screen, an AI agent's tool list. Interface
+  widget authoring is built into Studio and is not a third-party plugin extension point.
 - **What it stores**: nothing, project data (versioned with the project), data the game reads, or
   per-player data in the game.
 - **What it reaches outside**: files outside the project, the network, a native program.
@@ -113,13 +122,14 @@ hand and make the same edits.
 Write in this order, reading the chapter for each part first:
 
 1. `manifest.json` `contributes` (manifest.md) - declare what you are about to register.
-2. Shared definitions both entries use: `src/nodes.ts` (blueprint-nodes.md), shared widget
-   renderers and `logicApi` (widgets-and-story.md).
+2. Shared definitions both entries use: `src/nodes.ts` (blueprint-nodes.md), and shared render
+   helpers for story actions, overlays or inline text effects (widgets-and-story.md).
 3. `src/runtime.ts` (runtime-api.md) - game behaviour; register the shared definitions.
-4. `src/main.tsx` (studio-api.md) - register the shared definitions, then the editor UI. For any
-   panel, tab or dialog: plugin-ui-design.md, and start from `assets/examples/NotesPanel.tsx`.
+4. `src/main.tsx` (studio-api.md) - register the shared definitions, then the editor UI. Read the
+   framed execution model in studio-api.md before writing the entry. For any panel, tab or dialog:
+   plugin-ui-design.md, and start from `assets/examples/NotesPanel.tsx`.
 5. Messages for every word the author reads, in en, zh and ja (plugin-ui-design.md section 9);
-   `translations` for node labels; `widgetText` for words a player reads.
+   `translations` for node labels. For runtime copy use `app.game.locale.text/words`.
 
 Keep files small and named for what they hold (`DicePanel.tsx`, `store.ts`, `messages.ts`). Store
 project data with a `version` field and register a reloader.
@@ -133,8 +143,9 @@ node <skill>/scripts/check-plugin.mjs .
 ```
 
 Fix every error and every warning you cannot justify. The class check matters most: a class Studio
-never compiled does nothing and reports nothing. If the user runs a Studio other than 1.9, refresh
-the lists first with `node <skill>/scripts/extract-studio-classes.mjs`.
+never compiled does nothing and reports nothing. If the user runs a Studio other than 2.0.0, refresh
+the lists first with `node <skill>/scripts/extract-studio-classes.mjs`. `check-plugin.mjs` is only an
+auxiliary check; install validation in Studio remains authoritative.
 
 ## Step 6 - Install and try
 
@@ -144,9 +155,10 @@ node's palette category, the story command word) and what should happen.
 
 While iterating, rebuild, reinstall `dist/`, and have the user choose **Reload in this workspace**
 in the plugin's row menu (Plugins panel); the rebuilt code runs without a version bump. If Studio's MCP tools are connected, verify registration with
-`blueprint_nodes`, `ui_widgets`, `story_commands`, read errors with `console_read`, and exercise the
-game side with `playtest_start` / `playtest_screenshot`. For panels, ask the user for a look or a
-screenshot, then fix what does not match plugin-ui-design.md.
+`blueprint_nodes`, `story_commands`, read errors with `console_read`, and exercise the game side
+with `playtest_start` / `playtest_screenshot`. `ui_widgets` only inspects already registered widget
+types; it is not evidence that a third-party plugin added a widget. For panels, ask the user for a
+look or a screenshot, then fix what does not match plugin-ui-design.md.
 
 ## Step 7 - Publish (only when asked)
 

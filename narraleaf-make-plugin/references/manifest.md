@@ -49,7 +49,7 @@ Id lists (every value must start with `<plugin id>.`; registering an undeclared 
 | Key | What it declares |
 |---|---|
 | `blueprintNodes` | Node types registered in either entry |
-| `widgets` | Widget types |
+| `widgets` | Built-in Studio widget types only. Third-party framed plugins cannot register an editor-side widget surface and should not declare new widget types. |
 | `inlineTextEffects` | Dialogue text-effect ids |
 | `runtimeData` | Storage namespaces the shipped game may read with `app.game.data.readJson` (editor storage is never packaged otherwise) |
 | `tests` | Test ids registered with `app.services.tests` |
@@ -69,13 +69,15 @@ Object-shaped keys:
 | `sidecars` | `[{ id, kind: "executable" \| "node", transport: "jsonl", autostart: "onGameStart" \| "onRequest", startupTimeoutMs, shutdownTimeoutMs, restart: { maxRetries, backoffMs }, targets: { "<platform>": { entry, include, sha256 } } }]` | Needs a runtime entry. Desktop platforms only. Declaring one is the permission request. |
 | `buildDependencies` | external binaries fetched, checked and cached at build time | Referenced from sidecar `include` with `dep:`. |
 | `buildConfig` | `[{ key, label, description?, type: "text" \| "secret", scope: "global" \| "variant" \| "platform" \| "variant-platform", platforms?, required? }]` | Values the author fills in before building; read in the game with `app.game.config.get(key)`. No permission, no registration API. |
-| `widgetText` | `{ "<widget type>": [{ prop, keyProp?, label?, localized?, multiline? }] }` | The props of a widget that hold words a player reads. Studio then edits, translates and resolves them; the renderer just reads `element.props[prop]`. |
+| `widgetText` | `{ "<widget type>": [{ prop, keyProp?, label?, localized?, multiline? }] }` | Built-in Studio widgets only. The props that hold words a player reads; Studio edits, translates and resolves them, and the renderer reads `element.props[prop]`. |
 | `structs` | `[{ id, name, localized?, fields: [{ key, type: "string" \| "number" \| "boolean" \| "image" \| "color" \| "json" }] }]` | Row shapes for node outputs (`array<struct:<id>>`). |
 | `agentTools` | `[{ name, write }]` | Tool names start with the plugin id, `[a-z0-9_.-]`. `write` must match the registration. Needs a studio entry. |
 | `agentGuide` | relative path to a Markdown file | Served as `agent_guide {chapter:"plugin:<id>"}`. Must ship in the package. |
 | `locales` | language-pack descriptors | For Studio interface language packs. |
 
-Unknown `contributes` keys are refused.
+Unknown `contributes` keys are refused by Studio's installer. `scripts/check-plugin.mjs` is an
+auxiliary check and does not validate the complete manifest schema, including unknown
+`contributes` keys; install validation in Studio is authoritative.
 
 ## Hand-written permissions
 
@@ -90,8 +92,11 @@ Unknown `contributes` keys are refused.
   `app.privileged.fs.*` from the studio entry. Ask only for what the feature needs; the path is
   machine-specific, so prefer runtime requests (`app.privileged.permissions.request`) over a
   hard-coded path when the folder is the author's choice.
-- `api`: `bash.execute` is the only one a plugin may declare, and its handler is not implemented
-  yet in Studio 1.9. The `plugin.*` capabilities are Studio's own; never declare them.
+- `api`: the plugin-facing capabilities are `bash.execute`, `network.request`, `secrets.use`,
+  `agentTools.call` and `storage.use`. `bash.execute` currently returns not implemented. The
+  `network.request`, `secrets.use` and `agentTools.call` capabilities belong to
+  `app.privileged.agent`; `storage.use` belongs to `app.privileged.storage`. The `plugin.*`
+  capabilities are Studio's own; never declare them.
 
 ## How permissions are re-asked
 

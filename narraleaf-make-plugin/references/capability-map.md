@@ -5,11 +5,13 @@ and permissions. Find every row the request touches (most plugins touch two or t
 the plan in SKILL.md step 2 from them.
 
 **Two entries, two worlds.** The **studio entry** (`entries.studio`, `definePlugin`, imports
-`narraleaf-studio/plugin`) runs in the editor and can add UI, register authoring halves and use
-project storage. The **runtime entry** (`entries.runtime`, `defineRuntimePlugin`, imports
-`narraleaf-studio/runtime`) runs inside the game - Dev Mode, Preview and the shipped build - and is
-the only place game behaviour executes. Anything the player experiences needs the runtime entry;
-anything only the author touches needs only the studio entry.
+`narraleaf-studio/plugin`) runs in a plugin-owned frame in the editor and can add panels, editor
+tabs, actions and other documented UI, while project storage and privileged calls are proxied to
+Studio. It cannot access the workspace DOM or React tree, and it cannot add interface widgets. The
+**runtime entry** (`entries.runtime`, `defineRuntimePlugin`, imports `narraleaf-studio/runtime`)
+runs inside the game - Dev Mode, Preview and the shipped build - and is the only place game
+behaviour executes. Anything the player experiences needs the runtime entry; anything only the
+author touches needs only the studio entry.
 
 ## Request → API
 
@@ -25,8 +27,8 @@ anything only the author touches needs only the studio entry.
 | A new **blueprint node** (logic block authors wire up) | both | studio `app.services.blueprintNodes.registerMany(defs)`; runtime `app.game.blueprintNodes.registerMany(defs)` - the same defs from a shared `nodes.ts` | `blueprintNodes: [types]` | blueprint-nodes.md |
 | A node whose dropdown lists live project data | studio | `blueprintNodes.registerDynamicSelectOptionsSource(sourceId, provider)` | (node as above) | blueprint-nodes.md |
 | A node that outputs records (a list of items, achievements) | both | node with `isPure: false` + `outputValues`; pin type `array<struct:<id>>` | `structs: [...]` | blueprint-nodes.md |
-| A new **interface widget** (a control authors place on a page) | both | studio `app.services.widgets.register(module)`; runtime `app.game.widgets.register({ type, render, logicApi })` | `widgets: [types]`, plus `widgetText` for words a player reads | widgets-and-story.md |
-| A widget that fires its own events into the author's blueprint | both | `logicApi` on both registrations + `dispatchEvent` in `render` + an `eventHead` node registered in both entries | `widgets`, `blueprintNodes` (the head) | widgets-and-story.md |
+| Read the widget types already registered in Studio | studio | `app.services.widgets.get(type)`, `list()`, `has(type)` | - | studio-api.md |
+| Inspect the active project reference or subscribe to quote/active changes | studio | `app.services.references.list()`, `active()`, `onActiveChange()`, `onQuote()` | - | studio-api.md |
 | A **story command** (a line in the scene script, `/roll`) | both (studio only if it inserts standard blocks) | studio `app.services.story.actions.register({ id, label, keywords, createBlock, params })`; runtime `app.game.storyActions.register({ id, run })` | - (the line carries the plugin id) | widgets-and-story.md |
 | A **mini-game or interactive moment** inside the story | both | story action whose `run` mounts `app.game.ui.overlay.mount(render)` and resolves when done; result into a variable with `app.game.state.set` | `runtimeCapabilities: ["ui.overlay", "state.read", "state.write"]` | widgets-and-story.md, runtime-api.md |
 | A dialogue **text effect** (shaking, waving, glowing words) | both | studio `app.services.inlineTextEffects.register({ id, label, params })`; runtime `app.game.inlineTextEffects.register({ id, render })` | `inlineTextEffects: [ids]` | widgets-and-story.md |
@@ -51,6 +53,9 @@ anything only the author touches needs only the studio entry.
 | A Studio interface language (language pack) | none needed for code | - | `locales: [...]` | manifest.md |
 | Read or write files outside the project | studio | `app.privileged.fs.*` | `permissions: [{ kind: "filesystem", path, mode, recursive }]` | studio-api.md |
 | Keep JSON data on this machine, outside the project | studio | `app.privileged.storage.read/write/remove/list` | `permissions: [{ kind: "api", capability: "storage.use" }]` | studio-api.md |
+| Ask the main process to make an approved network request | studio | `app.privileged.agent.network.request/cancel/onFrame` | `permissions: [{ kind: "api", capability: "network.request" }]` (add `secrets.use` when using a sealed secret) | studio-api.md |
+| Store a secret the plugin cannot read | studio | `app.privileged.agent.secrets.list/set/forget` | `permissions: [{ kind: "api", capability: "secrets.use" }]` | studio-api.md |
+| Let a plugin-run agent call Studio's agent tools | studio | `app.privileged.agent.tools.list/call/onAwaitingApproval/state/setFullAccess/cancel` | `permissions: [{ kind: "api", capability: "agentTools.call" }]` | studio-api.md |
 | Pick an asset from the project in a panel | studio | `ui.AssetSelector` | - | plugin-ui-design.md |
 
 ## What a plugin cannot do
@@ -58,14 +63,19 @@ anything only the author touches needs only the studio entry.
 Say so early instead of building around it:
 
 - **No access to Studio's internals.** No `@/...` imports, no service registry, no Electron or Node
-  APIs, no preload. If the white-listed API does not cover the need, the honest answer is "Studio
-  does not offer this to plugins"; suggest opening an issue on NarraLeaf-Studio.
+  APIs, no preload, and no workspace DOM or React tree. If the white-listed API does not cover the
+  need, the honest answer is "Studio does not offer this to plugins"; suggest opening an issue on
+  NarraLeaf-Studio.
+- **No new interface widgets or Studio editing surface.** Third-party framed plugins cannot call
+  `app.services.widgets.register` / `registerMany`; those calls throw. They may only inspect
+  registered types with `get` / `list` / `has`. `contributes.widgets` and `widgetText` belong to
+  built-in Studio plugins.
 - **No new CSS.** Only classes Studio already compiled (plugin-ui-design.md section 0), plus inline
   styles.
 - **No network from the editor side.** Studio's rule is that editor windows never fetch. Network
   belongs to the runtime entry (`contributes.network`) or a sidecar.
 - **No `react-dom/client` in the game.** A runtime plugin never mounts its own React root; it draws
-  through widgets, overlays and text effects.
+  through overlays and text effects.
 - **Pure nodes cannot run plugin code.** A plugin node that outputs data must be `isPure: false`
   with exec pins (blueprint-nodes.md).
 - **Value bindings do not re-run on plugin data.** A binding built on a plugin node refreshes only
@@ -87,4 +97,4 @@ once (their GitHub name is a good default). Every contributed id starts with `<i
 |---|---|
 | Only changes the editor (panels, tools, agent tools, text editor, tests) | `studio` |
 | Only changes the game and needs no authoring UI (an event logger, a menu bar from fixed data) | `runtime` |
-| Gives authors something to place or write (nodes, widgets, story commands, text effects) that then runs in the game | `studio` + `runtime` |
+| Gives authors something to place or write (nodes, story commands, text effects) that then runs in the game | `studio` + `runtime` |

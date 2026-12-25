@@ -128,8 +128,8 @@ if (entries.includes("studio")) {
     pkg.devDependencies = { ...pkg.devDependencies, "lucide-react": "^0.546.0" };
 }
 if (pkg.devDependencies?.["narraleaf-studio"]) {
-    // The API these references describe is 1.9.
-    pkg.devDependencies["narraleaf-studio"] = "^1.9.0";
+    // The API these references describe is Studio 2.0.0.
+    pkg.devDependencies["narraleaf-studio"] = "^2.0.0";
 }
 if (pkg.narraleaf && typeof pkg.narraleaf === "object") {
     // The `narraleaf` block is read by the registry's `register.mjs --from-package`. Its locale
@@ -140,7 +140,7 @@ if (pkg.narraleaf && typeof pkg.narraleaf === "object") {
     if (localized.ja) storeLocales.ja = { ...localized.ja };
     pkg.narraleaf.locales = storeLocales;
     pkg.narraleaf.categories = ["other"];
-    pkg.narraleaf.studioVersion = ">=1.9.0";
+    pkg.narraleaf.studioVersion = ">=2.0.0";
 }
 fs.writeFileSync(packagePath, JSON.stringify(pkg, null, 2) + "\n");
 

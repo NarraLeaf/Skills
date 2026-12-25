@@ -67,8 +67,11 @@ Load the served app in a real browser and verify:
 7. **End/error paths**: if the story ends or has an error boundary, confirm `onEnd`/`onError`
    surfaces a deliberate UI rather than an empty screen.
 
-When reporting a browser check, state the URL/route, viewport sizes, which branch was followed and
-whether there were console/network errors. A local dev server is not a production-build test.
+When the host uses 1.5.1 features, include them in the browser smoke test: `captureImage`
+thumbnails, a registered word renderer, parallax camera movement, and custom preload or cache
+behavior. When reporting a browser check, state the URL/route, viewport sizes, which branch was
+followed and whether there were console/network errors. A local dev server is not a production-build
+test.
 
 ## 4. Accessibility and motion
 
@@ -111,4 +114,6 @@ Before finishing, verify all of these:
 - [ ] Type-check and production build pass.
 - [ ] Browser smoke test covers at least one choice and one non-default branch.
 - [ ] Save/load validates data and handles errors (if implemented).
+- [ ] Any used 1.5.1 feature (`captureImage`, `registerWordRenderer`, custom `preload`, parallax or
+      cache controls) is covered by the browser smoke test.
 - [ ] No placeholder asset is left unmentioned.

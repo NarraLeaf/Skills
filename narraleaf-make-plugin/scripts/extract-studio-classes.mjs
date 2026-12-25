@@ -11,10 +11,10 @@
  *   Linux    /opt/NarraLeaf Studio/resources/app.asar
  * Without --out it overwrites ../assets/studio-classes.
  *
- * workspace.txt  classes of the workspace window: what panels, editor tabs, dialogs and the
- *                widget canvas in the editor can use.
- * runtime.txt    classes of the game's stylesheet: what a widget renderer or overlay can use in
- *                Dev Mode, Preview and the shipped game.
+ * workspace.txt  classes of the workspace window: what panels, editor tabs and dialogs can use;
+ *                built-in widget inspectors and the widget canvas also use this stylesheet.
+ * runtime.txt    classes of the game's stylesheet: what overlays, inline text effects and built-in
+ *                widget renderers can use in Dev Mode, Preview and the shipped game.
  */
 
 import fs from "node:fs";

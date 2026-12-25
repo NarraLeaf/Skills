@@ -1,9 +1,9 @@
 # 蓝图节点：框架 · Frame
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「框架 · Frame」分类下的 8 个节点。标题是节点面板里显示的名字（中文 · English）。
+「框架 · Frame」分类下的 8 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 8 nodes in the "Frame" palette category, titled as the node palette shows them.
 

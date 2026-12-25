@@ -84,7 +84,7 @@ import {
 
 - `useGame()` returns the configured `Game`.
 - `useLiveGame()` returns the `LiveGame` runtime (`serialize`, `deserialize`, events, history,
-  notifications, current game state).
+  notifications, current game state, `captureImage`).
 - `usePreference(key)` returns `[value, setValue]`; the setter takes a direct value and does not
   accept a functional updater.
 - `useDialog()` reads the active dialog line (`done`, `text`, `isNarrator`, `metadata`) inside a
@@ -94,6 +94,35 @@ import {
 
 Never call these hooks outside `GameProviders`; doing so is an invalid-context error. If a toolbar
 must sit outside `Player` but read the runtime, render it as a sibling inside `GameProviders`.
+
+## Backlog, history and screenshots
+
+`liveGame.getHistory()` returns the backlog entries up to the current line, and
+`liveGame.getFuture()` returns lines that were read and stepped back past. A `type: "say"` entry
+contains `text`, `voice`, `voiceId`, `character` and `avatar`. `avatar` is the URL shown for that
+line, or `null` when no avatar was displayed; it may be absent on entries created by an older
+version or save. A backlog UI must use that stored `avatar` directly and must not resolve the
+character's current avatar again. `voiceId` is the identifier for a replay button, while `voice` is
+the resolved audio URL. Use `liveGame.restoreToHistory(token)`, `liveGame.undo()` and
+`liveGame.redo()` to move through recorded history.
+
+For a save-slot thumbnail or other screenshot, call `liveGame.captureImage(...)` from a component
+below `GameProviders`:
+
+```ts
+const thumbnail = await liveGame.captureImage({
+  maxEdge: 960,
+  type: "image/webp",
+  quality: 0.85,
+  backgroundColor: "#000",
+});
+```
+
+`captureImage` returns an image data URL and captures only the Player element. `maxEdge` is the
+longest-edge pixel limit and never exceeds the size allowed by the device pixel ratio. `type`
+supports `image/png`, `image/jpeg` and `image/webp`; a browser that cannot encode the requested type
+falls back to PNG. `quality` applies to JPEG and WebP, and `backgroundColor` is used for formats
+without transparency. Calling it before the Player element is mounted throws.
 
 ## Custom dialog
 

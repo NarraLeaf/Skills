@@ -1,9 +1,9 @@
 # 蓝图节点：画廊 · Gallery
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「画廊 · Gallery」分类下的 10 个节点。标题是节点面板里显示的名字（中文 · English）。
+「画廊 · Gallery」分类下的 10 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 10 nodes in the "Gallery" palette category, titled as the node palette shows them.
 

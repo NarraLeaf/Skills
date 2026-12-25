@@ -1,9 +1,9 @@
 # 蓝图节点：调试 · Debug
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「调试 · Debug」分类下的 2 个节点。标题是节点面板里显示的名字（中文 · English）。
+「调试 · Debug」分类下的 2 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 2 nodes in the "Debug" palette category, titled as the node palette shows them.
 

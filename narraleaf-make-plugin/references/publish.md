@@ -7,7 +7,7 @@ From the plugin directory:
 ```bash
 yarn typecheck                                        # tsc --noEmit
 yarn build                                            # dist/: manifest.json + main.js/runtime.js (+ icon, agent guide)
-node <skill>/scripts/check-plugin.mjs .               # manifest, declarations, classes, design and copy rules
+node <skill>/scripts/check-plugin.mjs .               # auxiliary manifest, declaration, class, design and copy checks
 ```
 
 Fix every error before handing anything to the user. `yarn dev` builds unminified with sourcemaps
@@ -46,10 +46,11 @@ If Studio's agent tools are available in this session (see the `narraleaf-make-g
 connecting them), check the plugin from the agent side after the user has installed it:
 
 - `blueprint_nodes` / `blueprint_node` list the plugin's nodes when they registered.
-- `ui_widgets` / `ui_widget` list its widget types; `story_commands` lists story actions.
+- `story_commands` lists the plugin's registered story actions. `ui_widgets` only inspects already
+  registered widget types and is not evidence that a third-party plugin added a widget.
 - `console_read` shows load errors and log lines.
-- `playtest_start` + `playtest_screenshot` exercise the runtime half (overlays, widgets, story
-  lines) in a real game session.
+- `playtest_start` + `playtest_screenshot` exercise the runtime half (overlays, story lines and
+  inline text effects) in a real game session.
 - The plugin's own agent tools appear as `<plugin_id>__<tool>`.
 
 Panels and editor tabs cannot be screenshotted through MCP; ask the user to look, or to send a
@@ -92,7 +93,7 @@ gh pr create --base master
 
 - Categories: `blueprint`, `ui`, `assets`, `story`, `workflow`, `integration`, `theme`, `other`.
 - `plugins/<id>/plugin.json` takes `repository`, `download`, `license`, `categories`, and optionally
-  `keywords`, `homepage`, `studioVersion` (a semver range Studio enforces, e.g. `>=1.9.0`) and
+  `keywords`, `homepage`, `studioVersion` (a semver range Studio enforces, e.g. `>=2.0.0`) and
   `locales` (store listing by BCP-47 tag: `{ "zh-CN": { "name", "description" } }`).
 - Fill in the pull request template with **one reason per permission**. Reviewers read behaviour and
   permissions, and look hardest at what an update adds.
@@ -102,5 +103,5 @@ gh pr create --base master
 
 ## Versioning
 
-patch for fixes; minor for new nodes, widgets or optional pins; major for removing or renaming a
-contributed type or pin, or changing what an existing node does to a saved graph.
+patch for fixes; minor for new nodes, effects, story actions or optional pins; major for removing
+or renaming a contributed type or pin, or changing what an existing node does to a saved graph.

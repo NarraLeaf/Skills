@@ -1,9 +1,9 @@
 # 蓝图节点：输入 · Input
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「输入 · Input」分类下的 5 个节点。标题是节点面板里显示的名字（中文 · English）。
+「输入 · Input」分类下的 5 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 5 nodes in the "Input" palette category, titled as the node palette shows them.
 

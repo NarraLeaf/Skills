@@ -1,9 +1,9 @@
 # 蓝图节点：应用 · App
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「应用 · App」分类下的 31 个节点。标题是节点面板里显示的名字（中文 · English）。
+「应用 · App」分类下的 31 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 31 nodes in the "App" palette category, titled as the node palette shows them.
 

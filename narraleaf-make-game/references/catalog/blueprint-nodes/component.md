@@ -1,9 +1,9 @@
 # 蓝图节点：组件 · Component
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「组件 · Component」分类下的 1 个节点。标题是节点面板里显示的名字（中文 · English）。
+「组件 · Component」分类下的 1 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 1 nodes in the "Component" palette category, titled as the node palette shows them.
 

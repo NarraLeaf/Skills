@@ -4,11 +4,11 @@ Read this before adding `narraleaf-react` to a project or changing the player ro
 
 ## Requirements
 
-`narraleaf-react` 1.5.x is a browser-oriented React library. Its peer dependencies are:
+`narraleaf-react` 1.5.1 is a browser-oriented React library. Its peer dependencies are:
 
 | Package | Required version | Notes |
 |---|---|---|
-| `react` | `>=19` | React 18 is not supported by 1.5.x |
+| `react` | `>=19` | React 18 is not supported by 1.5.1 |
 | `react-dom` | `>=19` | Use the same version as `react` |
 | `motion` | `>=11 <12` | Install `motion@11`; Motion 12 is outside the peer range |
 | `@emotion/is-prop-valid` | `*` | Peer listed by the package; npm 11 installs it with Motion, but install it explicitly if a strict package manager reports it missing |
@@ -32,7 +32,7 @@ Do not install `narraleaf-react` with a second copy of React; duplicate React in
 invalid-hook-call errors and split context.
 
 The package ships its runtime styles through its entry bundle. You do **not** need to import a
-separate `narraleaf-react/style.css` file (there is no such export in 1.5.x). Put the host
+separate `narraleaf-react/style.css` file (there is no such export in 1.5.1). Put the host
 application's own layout and visual styles in its normal CSS setup.
 
 ## Create a player boundary
@@ -129,6 +129,7 @@ often used by a host are:
 | `menu` | built-in menu | Custom `MenuComponent` |
 | `notification` | built-in notification | Custom notification component |
 | `nvlDialog` | built-in NVL container | Custom NVL dialog component |
+| `preload` | built-in strategy | Custom `PreloadStrategy`; omit it to use `createDefaultPreloadStrategy(game)` |
 | `waitForPreload` | `true` | Hold the opening gate until preload finishes |
 | `preloadGate` | `"firstFrame"` | Wait for the opening background, or `"scene"` for every registered image |
 | `preloadAllImages` | `true` | Preload every discoverable image in the scene |
@@ -148,7 +149,7 @@ components and audio buses in the initial `new Game({...})` when possible.
 ## Vite starter and `nlr-skeleton` warning
 
 The bundled template in `assets/template/` targets Vite 6, React 19, Motion 11 and
-`narraleaf-react` 1.5.x. Create a project from it with:
+`narraleaf-react` 1.5.1. Create a project from it with:
 
 ```bash
 node <skill>/scripts/scaffold.mjs --dir ./my-novel --name "My Novel"
@@ -157,10 +158,11 @@ npm install
 npm run dev
 ```
 
-The public `nlr-skeleton` package (`nlr-skeleton@0.0.7`) is older than the 1.5 API: it pins
+The public `nlr-skeleton` package (`nlr-skeleton@0.0.7`) is older than the 1.5.1 API: it pins
 `narraleaf-react@^0.9.0` and contains removed configuration such as `defaultTextColor`,
-`defaultMenuChoiceColor` and `defaultNametagColor`. If the user asks to use it, update its
-dependencies after generation and migrate its `Game` setup using the current docs and this skill.
+`defaultMenuChoiceColor` and `defaultNametagColor`. Do not use it for new projects. To migrate an
+existing skeleton project, update its dependencies and replace the removed configuration using the
+current docs and this skill.
 
 ## Suggested project layout
 

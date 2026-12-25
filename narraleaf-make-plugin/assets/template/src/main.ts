@@ -1,5 +1,7 @@
 /**
- * Studio entry — runs in the editor process.
+ * Studio entry — runs in the editor process. Third-party studio entries run in their own
+ * frame: they cannot access the workspace DOM or React tree and cannot register new interface
+ * widgets (app.services.widgets.get/list/has are read-only).
  *
  * Loaded when the workspace opens, and unloaded when the plugin is disabled or
  * uninstalled. Anything setup() registers through `app.services` is tracked by

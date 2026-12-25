@@ -1,9 +1,9 @@
 # 故事命令 · Story commands
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-故事编辑器里输入 `/` 能用的 58 条命令，按命令菜单的分组排列。每条给出界面上的名称、说明、可输入的写法和参数。
+故事编辑器里输入 `/` 能用的 58 条命令，按命令菜单的分组排列。每条给出界面上的名称、说明、可输入的写法和参数
 
 The 58 commands the story editor offers after `/`, grouped as the command menu groups them.
 

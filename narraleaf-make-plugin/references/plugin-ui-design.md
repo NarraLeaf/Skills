@@ -1,7 +1,7 @@
 # Plugin UI: NarraLeaf Studio's design rules
 
 **Read this whole chapter before writing any TSX that renders in the editor** - a panel, an editor
-tab, a dialog, a context menu, a widget inspector, a story-action field. A plugin's interface sits
+tab, a dialog, a context menu or a story-action field. A plugin's interface sits
 inside Studio's own windows, next to Studio's own panels, and an author should not be able to tell
 where Studio ends and the plugin begins.
 
@@ -10,7 +10,7 @@ repository), restated for what a plugin can actually reach. They are not suggest
 maintainers reject Studio UI that breaks them, and the registry reviews plugins that are listed
 under the NarraLeaf name.
 
-Scope: **editor-side UI only.** What a widget renderer, an overlay or an inline text effect draws
+Scope: **editor-side UI only.** What a runtime overlay or an inline text effect draws
 *inside the game* is the author's game, styled to the author's design (see "Game-side drawing" at
 the end); the Studio tokens and voice do not apply there.
 
@@ -32,7 +32,7 @@ broken, and it is invisible in code review.
   **inline `style`** for that one property - `style={{ gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}`.
   Colours in inline styles still come from tokens: `style={{ color: "rgb(var(--nl-fg-muted))" }}`.
   Never a hex value.
-- The lists were read out of Studio 1.9.0. If the author runs another version, regenerate them with
+- The lists were read out of Studio 2.0.0. If the author runs another version, regenerate them with
   `node scripts/extract-studio-classes.mjs` before trusting the check.
 
 ## 1. Reuse before you write: the `ui` kit
@@ -346,7 +346,17 @@ Shape:
 - Never show an internal id (a UUID, an asset id) as a label. Fall back to a name, a type or
   "Untitled ...".
 
-## 10. Layout behaviour
+## 10. Framed UI constraints
+
+A third-party studio entry runs in its own frame. Before writing TSX, read the framed execution
+model in `studio-api.md`: the workspace `window`, `document`, React tree and Studio modules are not
+available. A panel or editor tab moved to another dock is remounted, so `useState` is lost; keep
+durable state in a module variable or `app.services.storage`. Use `element.ownerDocument` and
+`element.ownerDocument.defaultView` for view-local DOM work. Modals, menus, tooltips and
+notifications are drawn by Studio with author-action, focus, clipboard and rate limits. `when` is a
+string expression, not a function.
+
+## 11. Layout behaviour
 
 - **Never stack bars.** One toolbar, one status line. An action row plus a chip row plus a metadata
   row along one edge reads as machine-made.
@@ -360,7 +370,7 @@ Shape:
 - Workspace surfaces can be translucent over a background image the author set: draw separations
   with borders (`border-edge`), not by filling large areas with a surface colour.
 
-## 11. Before you call the UI done
+## 12. Before you call the UI done
 
 1. `node scripts/check-plugin.mjs <plugin-dir>` reports no errors (classes exist, no forbidden
    classes, no `title=` tooltips, no dashes in copy).
@@ -373,14 +383,11 @@ Shape:
 
 ## Game-side drawing
 
-A widget's `render`, an overlay (`app.game.ui.overlay.mount`) and an inline text effect draw the
-game, not the editor:
+An overlay (`app.game.ui.overlay.mount`) and an inline text effect draw the game, not the editor:
 
 - The game must look the same on every player's machine. Do not use Studio's theme tokens for game
-  visuals unless you mean their fixed dark values; prefer the widget's own props (colours the author
-  sets in the inspector) and inline styles.
-- Classes must exist in `runtime.txt` **and**, for a widget (which also renders on the editor
-  canvas), in `workspace.txt`. Inline styles avoid the question entirely.
-- Never hard-code player-facing words: declare them in `contributes.widgetText` (widgets) or read
-  them with `app.game.locale.text(key)` / `words(id, text)`.
+  visuals unless you mean their fixed dark values; prefer component props and inline styles.
+- Classes must exist in `runtime.txt`. Inline styles avoid the question entirely.
+- Never hard-code player-facing words: read them with `app.game.locale.text(key)` /
+  `words(id, text)`.
 - Size to the element's layout box (`width: 100%; height: 100%`); the author positions it.

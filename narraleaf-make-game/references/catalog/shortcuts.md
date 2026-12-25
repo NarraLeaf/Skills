@@ -1,9 +1,9 @@
 # 快捷键与鼠标操作 · Shortcuts and gestures
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-Studio 的默认快捷键和鼠标操作，按设置里「快捷键」表的分组排列。快捷键可以在设置里改，这里列的是默认值。
+Studio 的默认快捷键和鼠标操作，按设置里「快捷键」表的分组排列。快捷键可以在设置里改，这里列的是默认值
 
 Studio's default shortcuts and mouse gestures, grouped as the Keyboard Shortcuts settings table groups them. Shortcuts can be rebound in settings; these are the defaults.
 
@@ -97,6 +97,7 @@ Studio's default shortcuts and mouse gestures, grouped as the Keyboard Shortcuts
 - 删除所选 · Delete Selection：`Delete`
 - 删除所选 · Delete Selection：`Backspace`
 - 重命名 · Rename：`F2`；也可以 · also：双击大纲中的元素 · Double-click an outline item
+- 添加自动布局 · Add auto layout：`⇧A`（macOS）/ `Shift+A`（Windows）
 - 关闭菜单 / 退出编辑 / 选中父级 · Close Menu / Exit Edit / Select Parent：`Esc`
 - 左对齐 · Align left：`⌥A`（macOS）/ `Alt+A`（Windows）
 - 水平居中 · Center horizontally：`⌥H`（macOS）/ `Alt+H`（Windows）

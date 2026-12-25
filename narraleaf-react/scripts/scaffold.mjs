@@ -4,7 +4,7 @@
  *
  *   node scaffold.mjs --dir <target> [--name "<Display Name>"] [--package-name <npm-name>]
  *
- * The generated project targets React 19, Motion 11 and narraleaf-react 1.5.x. It refuses to
+ * The generated project targets React 19, Motion 11 and narraleaf-react 1.5.1. It refuses to
  * overwrite a non-empty directory.
  */
 

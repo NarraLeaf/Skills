@@ -1,9 +1,9 @@
 # 蓝图节点：按钮 · Button
 
-> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改。
+> 本文件由 NarraLeaf Studio 源码自动生成，请勿手动修改
 > Generated from the NarraLeaf Studio source. Do not edit by hand.
 
-「按钮 · Button」分类下的 7 个节点。标题是节点面板里显示的名字（中文 · English）。
+「按钮 · Button」分类下的 7 个节点。标题是节点面板里显示的名字（中文 · English）
 
 The 7 nodes in the "Button" palette category, titled as the node palette shows them.
 

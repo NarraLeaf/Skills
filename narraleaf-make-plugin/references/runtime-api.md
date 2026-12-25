@@ -1,6 +1,6 @@
 # Runtime entry API (`narraleaf-studio/runtime`)
 
-Checked against NarraLeaf Studio 1.9 (`runtimePluginApi.ts`). The runtime entry is **game code**:
+Checked against NarraLeaf Studio 2.0.0 (`runtimePluginApi.ts`). The runtime entry is **game code**:
 it loads in the Dev Mode window, Preview and the shipped game, before the game boots.
 
 ```ts
@@ -24,7 +24,7 @@ export default defineRuntimePlugin({
 | Member | Use |
 |---|---|
 | `blueprintNodes.register/registerMany(defs)` | Game execution of nodes; pass the same defs as the studio entry (only `type`, `displayName`, `execute` are read). |
-| `widgets.register/registerMany({ type, render, logicApi? })` | Game renderer of widget types. |
+| `widgets.register/registerMany({ type, render, logicApi? })` | Built-in Studio plugins only: game renderer that completes a widget type whose editor-side authoring half is already registered in Studio. Third-party framed plugins cannot add a new interface widget. |
 | `inlineTextEffects.register/registerMany({ id, render, interactive? })` | Game renderer of text effects. |
 | `storyActions.register/registerMany({ id, run })` | Game execution of the plugin's story lines. |
 | `data.readJson<T>(namespace)` | Read a storage namespace the studio entry wrote and the manifest lists in `contributes.runtimeData`; `null` when absent. Synchronous. |
@@ -79,4 +79,5 @@ the `assetId`/`url` they carry to a player.
 ## Things that are not here
 
 No cleanup, no ordering between plugins, no transitions, transforms or engine presets, no
-`react-dom/client`. In the editor the gated domains are all absent, and `storyActions` cannot run.
+`react-dom/client`, and no third-party interface-widget registration. In the editor the gated
+domains are all absent, and `storyActions` cannot run.

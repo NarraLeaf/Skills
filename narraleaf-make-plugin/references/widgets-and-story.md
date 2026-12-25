@@ -1,116 +1,27 @@
 # Widgets, story commands, text effects and the text editor
 
-## Interface widgets
+## Interface widgets are built-in only
 
-A widget type is something the author places on a page in the interface editor. The studio entry
-registers the authoring half (palette entry, canvas drawing, inspector); the runtime entry registers
-the game's renderer. Both are declared in `contributes.widgets`.
+A Studio interface widget type has two halves: the editor-side authoring surface (insert entry,
+canvas rendering, inspector) and the runtime renderer. The editor half is drawn in Studio's own
+workspace page and is available only to built-in plugins that ship with Studio. A third-party
+plugin's studio entry runs in its own frame and cannot register that editing surface.
 
-```tsx
-// src/badge.tsx - shared by both entries
-import type { RuntimeWidgetRendererProps } from "narraleaf-studio/runtime";
+- `app.services.widgets.get(type)`, `list()` and `has(type)` are read-only metadata queries. They
+  tell a plugin which widget types Studio already knows about; they do not return an extendable
+  module or grant access to the workspace React tree.
+- `app.services.widgets.register` and `registerMany` throw in a third-party framed plugin. Do not
+  add a `contributes.widgets` type, a widget inspector, a canvas renderer or a `widgetText` entry
+  to a third-party plugin.
+- `app.game.widgets.register` in the runtime entry only completes a type whose editor-side half is
+  already registered by a built-in Studio plugin. It is not a way to add a new interface widget.
+- For a third-party plugin, use a panel or editor tab for authoring UI, a blueprint node or story
+  action for logic, an inline text effect for dialogue text, and `app.game.ui.overlay.mount` or a
+  runtime event for game-side UI.
 
-export function BadgeRenderer({ element }: RuntimeWidgetRendererProps) {
-    const label = typeof element.props?.label === "string" ? element.props.label : "";
-    const color = typeof element.props?.color === "string" ? element.props.color : "#40a8c4";
-    return (
-        <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center",
-                      borderRadius: 999, background: color, color: "#fff", font: "600 20px sans-serif" }}>
-            {label}
-        </div>
-    );
-}
-```
-
-```tsx
-// src/main.tsx
-import { BadgeCheck } from "lucide-react";
-app.services.widgets.register({
-    type: `${PLUGIN_ID}.badge`,
-    displayName: "Badge",
-    icon: BadgeCheck,                         // a lucide component, not an element
-    createDefaultElement: () => ({ name: "Badge", layout: { x: 0, y: 0, width: 240, height: 64 }, props: { label: "", color: "#40a8c4" } }),
-    render: BadgeRenderer,
-    createInspector: ({ element }) => ({
-        id: `${PLUGIN_ID}.badge.inspector`,
-        fields: [{
-            id: "badge.color", type: "text", label: "Color",
-            getValue: data => String(data.element.props?.color ?? ""),
-            setValue: (data, value) => data.documentService.updateElementProps(data.element.id, { color: value }),
-        }],
-    }),
-});
-
-// src/runtime.ts
-app.game.widgets.register({ type: `${PLUGIN_ID}.badge`, render: BadgeRenderer });
-```
-
-```json
-"contributes": {
-  "widgets": ["acme.badges.badge"],
-  "widgetText": { "acme.badges.badge": [{ "prop": "label", "label": "Label", "localized": { "zh": "文字", "ja": "テキスト" } }] }
-}
-```
-
-Rules:
-
-- `render` receives `RuntimeWidgetRendererProps` in **both** places (canvas and game): `element`
-  (its `props`, `layout`, `extra`), `surface`, `document`, `children`, `listItemScope`,
-  `runtimeData`, and in the game only `dispatchEvent` and `game`. No host adapter. One function
-  serves both entries.
-- It draws game UI: size to the box, use inline styles or classes present in **both**
-  `runtime.txt` and `workspace.txt`, and take colours from props, not Studio tokens
-  (plugin-ui-design.md, "Game-side drawing").
-- **Words a player reads go in `widgetText`.** Studio then adds the text fields to the inspector
-  (direct text or translation key), translates them, and hands `render` the words already in the
-  player's language in `element.props[prop]`. Do not write your own inspector field for them, and
-  never resolve keys in the renderer.
-- Inspector fields (`createInspector`) use Studio's property framework: `text`, `textarea`,
-  `number` (`min`, `max`, `step`), `toggle`, `select` (`options`), and others; each has
-  `getValue(data)` and `setValue(data, value)`, where `data` is `{ element, elements,
-  documentService, surfaceId }`. Write through `documentService.updateElementProps / Extra / Layout`.
-  Field labels follow the copy rules.
-- Plugin widgets appear in the insert panel's overflow menu, labelled with the plugin's name.
-- When the plugin is missing, elements stay in the document and show as "unknown widget"; never
-  build a fallback of your own. A `render` that throws shows "widget failed to draw" for that
-  element only.
-- `acceptsChildren: true` makes it a container (render `children` inside your box).
-  `partSlots: ["track", "thumb"]` makes it hold only parts it creates itself in
-  `createDefaultChildElements` (each child sets `extra: { partSlot }`).
-
-### Widget events into the author's blueprint
-
-```ts
-// shared.ts
-import type { WidgetLogicApi } from "narraleaf-studio/runtime";
-export const RATING_LOGIC: WidgetLogicApi = {
-    supportsPrivateBlueprint: true,
-    events: [
-        { id: "mouseClick", displayName: "Mouse click", dispatchKind: "interaction", headNodeTypes: ["blueprint.event.head.mouseClick"] },
-        { id: "rated", displayName: "Rated", dispatchKind: "interaction", headNodeTypes: [`${PLUGIN_ID}.onRated`] },
-    ],
-    commands: [], readableState: [], writableProps: [],
-};
-export const ON_RATED = {
-    type: `${PLUGIN_ID}.onRated`, displayName: "On Rated", category: "Events",
-    graphKinds: ["event"], isPure: false, role: "eventHead",
-    pins: [
-        { id: "then", kind: "output", semantic: "exec", label: "Then" },
-        { id: "stars", kind: "output", semantic: "data", valueType: "integer", label: "Stars" },
-    ],
-    execute: () => ({ nextPort: "then" }),
-};
-// in render: props.dispatchEvent?.("rated", { stars: 4 });
-```
-
-- Put `logicApi` on **both** registrations (`widgets.register` and `app.game.widgets.register`) and
-  register the head node in **both** entries; declare it in `contributes.blueprintNodes`. Missing
-  either half: the editor looks fine and the game never starts the graph.
-- Head output pins read the payload field of the same name.
-- Pointer, init and page events of `logicApi` are dispatched by the host; only events the widget
-  alone knows about need `dispatchEvent`. Key, broadcast and window events arrive without declaring.
-- Event ids must be identifiers (`rated`), since script layers export them as `onRated`.
-- `dispatchEvent` is a new function every render; call it from handlers, keep it in a ref for effects.
+Built-in Studio plugin development is documented in Studio's own `docs/create-plugin.md`; this
+third-party skill deliberately does not include a widget-registration example because that API is
+not available to the plugins it scaffolds.
 
 ## Story commands (story actions)
 

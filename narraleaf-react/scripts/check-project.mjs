@@ -79,13 +79,13 @@ if (!("narraleaf-react" in allDeps)) {
 }
 checkDependency("react", (major) => (major >= 19 ? null : `react must be 19 or newer; package.json declares "${allDeps.react}".`));
 checkDependency("react-dom", (major) => (major >= 19 ? null : `react-dom must be 19 or newer; package.json declares "${allDeps["react-dom"]}".`));
-checkDependency("motion", (major) => (major === 11 ? null : `motion must be 11.x (narraleaf-react 1.5 peers with >=11 <12); package.json declares "${allDeps.motion}".`));
+checkDependency("motion", (major) => (major === 11 ? null : `motion must be 11.x (narraleaf-react 1.5.1 peers with >=11 <12); package.json declares "${allDeps.motion}".`));
 
 const installedReactPath = path.join(root, "node_modules", "narraleaf-react", "package.json");
 if (fs.existsSync(installedReactPath)) {
   const installed = readJson(installedReactPath);
   if (installed?.version && /^0\./.test(installed.version)) {
-    warn(`node_modules has narraleaf-react ${installed.version}; 1.5.x is the current documented API. Upgrade before following this skill.`);
+    warn(`node_modules has narraleaf-react ${installed.version}; 1.5.1 is the current documented API. Upgrade before following this skill.`);
   }
 }
 

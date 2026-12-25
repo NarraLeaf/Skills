@@ -62,6 +62,15 @@ call `agent_guide`.
 Call `agent_status`. It reports the open projects, whether write access is on, whether you are
 paused, and the directories you may import files from.
 
+- **Team project** - `agent_status` adds `team: { state, mayEdit }`. `state` is `starting`,
+  `syncing`, `online` or `offline`. `mayEdit: false` means the account has a read-only role: every
+  write is refused with `live_session`, and the project owner must grant an editing role on the Team
+  server. In a Team project, edits are sent to the server and land only after the server applies
+  them. Online writes wait for that confirmation; offline edits are queued locally and replayed after
+  reconnection. Replayed edits that do not conflict land, while edits that collide with another
+  member's change remain conflicts for the author to resolve in the Team history panel. Do not assume
+  a queued write has landed: after a timeout or reconnection, call `agent_status` and the relevant
+  show tool before writing again, and do not resend or overwrite an unconfirmed write.
 - **No answer at all / tools missing** - the MCP server is not connected. Tell the author: open
   NarraLeaf Studio, *Settings -> Agent access*, switch on *Allow agents to connect*, pick their agent
   under *Agent application*, copy its *Connection configuration*, and reconnect (the NarraLeaf/Skills
@@ -490,7 +499,9 @@ Checkpoint: `localization_status` shows nothing missing or stale for each langua
 
 ## Step 9 - Ship
 
-`build {target:"current"}` (or the platform the author asked for). Then report to the author:
+`build {target:"current"}` builds for the current platform; `build {target:"player"}` builds a
+NarraLeaf Player package (`.nlgame`). Other targets are `windows`, `macos`, `linux` and `web`. Then
+report to the author:
 
 - what was made: scenes, routes and endings, characters, pages restyled, behaviour added;
 - **every placeholder asset still in the game** and what it stands for;
@@ -505,6 +516,12 @@ Checkpoint: `localization_status` shows nothing missing or stale for each langua
 
 - The author sees each edit arrive and Studio follows you to the page or scene you change. Keep each
   call to one scene or one page pass so what arrives is readable and one Ctrl+Z undoes one thing.
+- In a Team project, an edit is not final when the call is made: online it lands after the Team
+  server applies it, and offline it is queued locally and replayed after reconnection. A replayed
+  edit that does not conflict lands; one that conflicts with another member's change is retained as a
+  conflict for the author to resolve in the Team history panel. Do not overwrite or resend an
+  unconfirmed write. After a timeout or reconnection, call `agent_status` and the relevant show tool
+  to read the current state before continuing.
 - Before a big step (writing a whole route, restyling the interface, building), say what you are
   going to do and roughly how many edits it takes.
 - If the author edits something you were working on, you get `stale_revision`: re-read, merge your
